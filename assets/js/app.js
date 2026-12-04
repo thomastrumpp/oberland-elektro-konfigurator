@@ -115,6 +115,9 @@
 
   const formatNumber = (value) => decimalFormat.format(Number(value) || 0);
 
+  const INQUIRY_EMAIL = (config.brand && config.brand.inquiryEmail) || 'Thomas.Trumpp@gmail.com';
+  let lastInquiryText = '';
+
   function cacheDom() {
     header = document.getElementById('site-header');
     menuToggle = document.getElementById('menu-toggle');
@@ -137,6 +140,9 @@
     dom.successSummary = document.getElementById('success-summary');
     dom.successRestart = document.getElementById('success-restart');
     dom.successEmail = document.getElementById('success-email');
+    dom.successCopy = document.getElementById('success-copy');
+    dom.successStatus = document.getElementById('success-status');
+    dom.successHint = document.getElementById('success-hint');
     dom.serviceGrid = document.getElementById('service-grid');
     dom.heroServiceList = document.getElementById('hero-service-list');
   }
@@ -239,9 +245,11 @@
 
   function closeMobileMenu() {
     if (!mainNav || !menuToggle) return;
+    const wasOpen = mainNav.classList.contains('is-open');
     mainNav.classList.remove('is-open');
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Menü öffnen');
+    if (wasOpen) menuToggle.focus({ preventScroll: true });
   }
 
   function initializeAnswersForStep(step) {
@@ -488,7 +496,7 @@
         <div class="field"><label for="contact-phone">Telefon <span>*</span></label><input class="input" id="contact-phone" type="tel" inputmode="tel" autocomplete="tel" data-contact-field="phone" value="${escapeAttr(contact.phone || '')}" placeholder="08041 …"></div>
         <div class="field"><label for="contact-email">E-Mail <span>*</span></label><input class="input" id="contact-email" type="email" inputmode="email" autocomplete="email" data-contact-field="email" value="${escapeAttr(contact.email || '')}" placeholder="du@beispiel.de"></div>
         <div class="field"><label for="contact-zip">PLZ / Ort</label><input class="input" id="contact-zip" autocomplete="postal-code" data-contact-field="zip" value="${escapeAttr(contact.zip || '')}" placeholder="83646 Bad Tölz"></div>
-        <div class="field field--full checkbox-row"><input type="checkbox" id="contact-consent" data-contact-consent ${contact.consent ? 'checked' : ''}><label for="contact-consent">Ich bin mit der Kontaktaufnahme zu meiner Anfrage einverstanden. In diesem Entwurf werden die Daten nur lokal in meinem Browser gespeichert und nicht automatisch versendet.</label></div>
+        <div class="field field--full checkbox-row"><input type="checkbox" id="contact-consent" data-contact-consent ${contact.consent ? 'checked' : ''}><label for="contact-consent">Ich bin mit der Kontaktaufnahme zu meiner Anfrage einverstanden. Meine Angaben werden zur Bearbeitung gebündelt per E-Mail an Oberland Elektroanlagen übermittelt.</label></div>
       </div>`;
   }
 
@@ -571,7 +579,7 @@
       <div class="step-body">
         ${blocks || '<div class="review-empty">Noch keine Angaben vorhanden.</div>'}
         <div class="review-price"><span>Unverbindliche Orientierung · inkl. 19 % MwSt.</span><strong>${quote.lines.length ? formatRange(quote.min, quote.max) : '—'}</strong></div>
-        <p class="review-disclaimer">${icon('info')}<span>Dies ist ein Entwurf ohne Backend. Beim Abschluss werden die Angaben lokal in diesem Browser gespeichert und eine E-Mail mit deiner Zusammenfassung vorbereitet – nicht automatisch versendet.</span></p>
+        <p class="review-disclaimer">${icon('info')}<span>Beim Abschluss werden deine Angaben zusammengefasst, im Browser gespeichert und per E-Mail an Thomas.Trumpp@gmail.com übermittelt. Fotos werden in der Online-Version als Anhang mitgesendet.</span></p>
       </div>
       <div class="step-error" id="step-error" role="alert"></div>`;
   }
@@ -966,7 +974,7 @@
     lines.push(`- E-Mail: ${contact.email || ''}`);
     if (contact.zip) lines.push(`- PLZ / Ort: ${contact.zip}`);
     lines.push('');
-    lines.push('Hinweis: Diese Anfrage wurde im Demo-Konfigurator zusammengestellt. Bitte Angaben vor dem Versand prüfen.');
+    lines.push('Hinweis: Diese Anfrage wurde über den Oberland-Konfigurator zusammengestellt. Testversand an Thomas.Trumpp@gmail.com. Bitte Angaben vor dem Versand prüfen.');
     return lines.join('\n');
   }
 
@@ -985,6 +993,166 @@
       }
     });
     return clean;
+  }
+
+  function collectInquiryFiles() {
+    const files = [];
+    Object.values(answers).forEach((value) => {
+      if (!value || !Array.isArray(value.files)) return;
+      value.files.forEach((file) => {
+        if (file && file.original) files.push(file.original);
+      });
+    });
+    return files;
+  }
+
+  function buildInquiryFields(contact, quote, reference, inquiryText) {
+    const subject = `Projektanfrage ${activeService.cardTitle} · ${reference}`;
+    const fields = [
+      ['_subject', subject],
+      ['_template', 'table'],
+      ['_captcha', 'false'],
+      ['_replyto', contact.email || ''],
+      ['Anfrage', inquiryText],
+      ['Referenz', reference],
+      ['Leistung', activeService.cardTitle],
+      ['Preisrahmen', quote.lines.length ? formatRange(quote.min, quote.max) : 'Noch offen'],
+      ['Name', contact.name || ''],
+      ['Telefon', contact.phone || ''],
+      ['E-Mail', contact.email || ''],
+      ['PLZ / Ort', contact.zip || ''],
+      ['Hinweis', 'Testversand über den Oberland-Konfigurator. Bitte Angaben und Fotos prüfen.']
+    ];
+    return { subject, fields: fields.filter(([, value]) => value !== undefined && value !== null && value !== '') };
+  }
+
+  function submitInquiryByForm(fields, files) {
+    if (window.location.protocol === 'file:') return false;
+
+    let sink = document.getElementById('oberland-form-sink');
+    if (!sink) {
+      sink = document.createElement('iframe');
+      sink.id = 'oberland-form-sink';
+      sink.name = 'oberland-form-sink';
+      sink.hidden = true;
+      sink.setAttribute('aria-hidden', 'true');
+      sink.style.display = 'none';
+      document.body.appendChild(sink);
+    }
+
+    const form = document.createElement('form');
+    form.action = `https://formsubmit.co/${INQUIRY_EMAIL}`;
+    form.method = 'POST';
+    form.enctype = 'multipart/form-data';
+    form.target = sink.name;
+    form.acceptCharset = 'UTF-8';
+    form.style.display = 'none';
+
+    fields.forEach(([name, value]) => {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = name;
+      input.value = value;
+      form.appendChild(input);
+    });
+
+    files.forEach((file, index) => {
+      try {
+        const input = document.createElement('input');
+        input.type = 'file';
+        input.name = `Foto ${index + 1} – ${file.name}`;
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        input.files = transfer.files;
+        form.appendChild(input);
+      } catch (_) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = `Foto ${index + 1}`;
+        input.value = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB) – konnte im Browser nicht angehängt werden.`;
+        form.appendChild(input);
+      }
+    });
+
+    document.body.appendChild(form);
+    try {
+      form.submit();
+      window.setTimeout(() => form.remove(), 60000);
+      return true;
+    } catch (_) {
+      form.remove();
+      return false;
+    }
+  }
+
+  function showSuccessState({ reference, quote, contact, inquiryText, subject, stored, automatic }) {
+    const summaryRows = [
+      ['Thema', activeService.cardTitle],
+      ['Preisrahmen', quote.lines.length ? formatRange(quote.min, quote.max) : 'Noch offen'],
+      ['Kontakt', contact.name || '—'],
+      ['Telefon', contact.phone || '—'],
+      ['Referenz', reference],
+      ['Speicherung', stored ? 'Lokal in diesem Browser' : 'Nur in dieser Sitzung']
+    ];
+
+    dom.successSummary.innerHTML = summaryRows.map(([label, value]) => `
+      <div class="success-summary__row"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join('') + `
+      <div class="success-summary__row success-summary__row--total"><span>Deine Orientierung</span><strong class="success-summary__total">${quote.lines.length ? formatRange(quote.min, quote.max) : '—'}</strong></div>`;
+
+    lastInquiryText = inquiryText;
+    dom.successEmail.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(inquiryText)}`;
+    dom.successEmail.textContent = 'E-Mail-Programm als Backup öffnen';
+
+    if (dom.successStatus) {
+      dom.successStatus.textContent = automatic
+        ? 'Deine Anfrage ist zusammengefasst. Der automatische Versand an Thomas.Trumpp@gmail.com läuft.'
+        : 'Offline-Vorschau: Dein E-Mail-Programm wurde mit der fertigen Anfrage geöffnet. Bitte dort nur noch auf Senden tippen.';
+    }
+    if (dom.successHint) {
+      dom.successHint.textContent = automatic
+        ? 'Online-Version: Beim ersten Test bitte einmal die FormSubmit-Aktivierungsmail im Postfach bestätigen. Danach werden alle Anfragen automatisch per E-Mail zugestellt.'
+        : 'Offline-Vorschau: Die Zusammenfassung ist vollständig im E-Mail-Programm vorbereitet. Fotos bitte dort bei Bedarf manuell anhängen.';
+    }
+
+    dom.body.hidden = true;
+    dom.success.hidden = false;
+    dom.overlay.classList.add('is-success');
+    dom.stepLabel.textContent = 'Anfrage bereit';
+    dom.progress.style.width = '100%';
+    dom.title.textContent = 'Anfrage vorbereitet';
+    dom.eyebrow.textContent = `Referenz ${reference}`;
+    dom.nav.hidden = true;
+    requestAnimationFrame(() => {
+      const heading = dom.success.querySelector('h2');
+      if (heading) heading.focus({ preventScroll: true });
+    });
+  }
+
+  async function copyInquirySummary() {
+    if (!lastInquiryText) return;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(lastInquiryText);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = lastInquiryText;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        textarea.remove();
+      }
+      if (dom.successStatus) dom.successStatus.textContent = 'Zusammenfassung in die Zwischenablage kopiert.';
+      if (dom.successCopy) {
+        const original = dom.successCopy.textContent;
+        dom.successCopy.textContent = 'Kopiert';
+        window.setTimeout(() => { dom.successCopy.textContent = original; }, 2200);
+      }
+    } catch (_) {
+      if (dom.successStatus) dom.successStatus.textContent = 'Kopieren war nicht möglich. Bitte den E-Mail-Button verwenden.';
+    }
   }
 
   function submitInquiry() {
@@ -1014,36 +1182,23 @@
       stored = false;
     }
 
-    const summaryRows = [
-      ['Thema', activeService.cardTitle],
-      ['Preisrahmen', quote.lines.length ? formatRange(quote.min, quote.max) : 'Noch offen'],
-      ['Kontakt', contact.name || '—'],
-      ['Telefon', contact.phone || '—'],
-      ['Referenz', reference],
-      ['Speicherung', stored ? 'Lokal in diesem Browser' : 'Nur in dieser Sitzung']
-    ];
-
-    dom.successSummary.innerHTML = summaryRows.map(([label, value]) => `
-      <div class="success-summary__row"><span>${escapeHtml(label)}</span><strong>${escapeHtml(value)}</strong></div>`).join('') + `
-      <div class="success-summary__row success-summary__row--total"><span>Deine Orientierung</span><strong class="success-summary__total">${quote.lines.length ? formatRange(quote.min, quote.max) : '—'}</strong></div>`;
-
     const inquiryText = buildInquiryText(activeService, contact, quote);
-    const subject = `Projektanfrage ${activeService.cardTitle} · ${contact.name || ''}`.trim();
-    dom.successEmail.href = `mailto:${config.brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(inquiryText)}`;
-    dom.successEmail.textContent = 'Anfrage per E-Mail öffnen';
+    const payload = buildInquiryFields(contact, quote, reference, inquiryText);
+    const automatic = submitInquiryByForm(payload.fields, collectInquiryFiles());
 
-    dom.body.hidden = true;
-    dom.success.hidden = false;
-    dom.overlay.classList.add('is-success');
-    dom.stepLabel.textContent = 'Anfrage bereit';
-    dom.progress.style.width = '100%';
-    dom.title.textContent = 'Anfrage vorbereitet';
-    dom.eyebrow.textContent = `Referenz ${reference}`;
-    dom.nav.hidden = true;
-    requestAnimationFrame(() => {
-      const heading = dom.success.querySelector('h2');
-      if (heading) heading.focus({ preventScroll: true });
+    showSuccessState({
+      reference,
+      quote,
+      contact,
+      inquiryText,
+      subject: payload.subject,
+      stored,
+      automatic
     });
+
+    if (!automatic) {
+      window.location.href = dom.successEmail.href;
+    }
   }
 
   function restartWizard() {
@@ -1151,6 +1306,7 @@
     dom.back.addEventListener('click', goBack);
     dom.next.addEventListener('click', goNext);
     dom.successRestart.addEventListener('click', restartWizard);
+    if (dom.successCopy) dom.successCopy.addEventListener('click', copyInquirySummary);
     dom.stage.addEventListener('click', handleStageClick);
     dom.stage.addEventListener('input', handleStageInput);
     dom.stage.addEventListener('change', handleStageChange);

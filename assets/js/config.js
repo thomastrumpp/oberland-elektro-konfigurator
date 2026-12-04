@@ -949,9 +949,10 @@
     brand: {
       name: 'Oberland Elektroanlagen',
       owner: 'Salvatore Di Giorgio',
-      phone: '08041 442 14 88',
-      phoneHref: '+4980414421488',
+      phone: '0176 22656846',
+      phoneHref: '+4917622656846',
       email: 'info@oberland-elektroanlagen.de',
+      inquiryEmail: 'Thomas.Trumpp@gmail.com',
       address: 'Eichmühlstraße 4, 83646 Bad Tölz'
     },
     services,

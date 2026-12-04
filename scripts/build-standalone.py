@@ -29,6 +29,7 @@ MIME_TYPES = {
 
 
 def asset_path(reference: str, base_dir: Path = ROOT) -> Path:
+    reference = reference.split("?", 1)[0].split("#", 1)[0]
     path = (base_dir / reference).resolve()
     if ROOT not in path.parents:
         raise ValueError(f"Asset outside project: {reference}")

@@ -5,14 +5,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e50007">
-  <meta name="description" content="Integrationsvorschau: Oberland Elektroanlagen mit integriertem Online-Konfigurator für Reparatur, Elektroinstallation, Photovoltaik und Klimaanlagen.">
-  <title>Oberland Elektroanlagen – Konfigurator integriert</title>
+  <meta name="description" content="Oberland Elektroanlagen – Elektrotechnik aus Bad Tölz. Online-Konfigurator für Reparatur, Elektroinstallation, Photovoltaik und Klimaanlagen mit erster Kostenspanne.">
+  <title>Oberland Elektroanlagen – Online-Konfigurator</title>
   <link rel="icon" href="assets/img/logo.jpg">
   <link rel="preload" href="assets/fonts/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-400.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/integration.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/integration.css?v=3">
 </head>
 <body class="integration-page">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -31,16 +31,13 @@
       </a>
 
       <nav class="main-nav official-nav" id="main-nav" aria-label="Hauptnavigation">
-        <a href="https://oberland-elektroanlagen.de/#top">Leistungen</a>
+        <a href="#leistungen">Leistungen</a>
         <a class="is-active" href="#konfigurator">Konfigurator</a>
-        <a href="https://oberland-elektroanlagen.de/kontakt-%c2%b7-impressum/">Kontakt · Impressum</a>
-        <a href="https://oberland-elektroanlagen.de/datenschutz/">Datenschutz</a>
+        <a href="#impressum">Kontakt · Impressum</a>
+        <a href="#datenschutz">Datenschutz</a>
       </nav>
 
       <div class="header-actions">
-        <a class="official-search" href="https://oberland-elektroanlagen.de/?s=" aria-label="Suche auf oberland-elektroanlagen.de">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
-        </a>
         <a class="button button--red button--small official-header__cta" href="#konfigurator" data-open-picker>Projekt konfigurieren</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen">
           <span></span><span></span><span></span>
@@ -56,7 +53,7 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="shell hero__inner">
         <div class="hero__content reveal">
-          <span class="integration-badge"><span class="status-dot"></span> Neu auf oberland-elektroanlagen.de</span>
+          <span class="integration-badge"><span class="status-dot"></span> Neu · Online-Projektplaner</span>
           <p class="eyebrow"><span class="status-dot"></span> Elektrotechnik · Planung · Ausführung</p>
           <h1 id="hero-title">Dein Projekt.<br><span>Dein Plan.</span><br>Dein Preis.</h1>
           <p class="hero__lead">Der neue Online-Projektplaner von Oberland Elektroanlagen: Vier smarte Konfiguratoren für Reparatur, Elektroinstallation, Photovoltaik und Klima – mit erster Kostenspanne in wenigen Minuten.</p>
@@ -129,7 +126,7 @@
       </div>
     </section>
 
-    <section class="official-service-band" aria-label="Leistungen von Oberland Elektroanlagen">
+    <section class="official-service-band" id="leistungen" aria-label="Leistungen von Oberland Elektroanlagen">
       <div class="shell official-service-band__grid reveal">
         <article>
           <p class="official-service-band__kicker">Kundendienst</p>
@@ -215,6 +212,32 @@
     </section>
   </main>
 
+  <section class="legal-section" id="rechtliches" aria-labelledby="legal-title">
+    <div class="shell">
+      <div class="section-head legal-head reveal">
+        <div>
+          <p class="eyebrow"><span class="status-dot"></span> Kontakt &amp; Rechtliches</p>
+          <h2 id="legal-title">Alles <span>greifbar.</span></h2>
+        </div>
+        <p class="section-head__copy">Direkter Draht, klare Angaben und ein transparenter Hinweis zur Datenübertragung im Testbetrieb.</p>
+      </div>
+      <div class="legal-grid">
+        <article class="legal-card reveal" id="impressum">
+          <h3>Impressum</h3>
+          <p><strong>Oberland Elektroanlagen</strong><br>Inh. Salvatore Di Giorgio<br>Eichmühlstraße 4<br>83646 Bad Tölz</p>
+          <p><a href="tel:+4917622656846">Tel. 0176 22656846</a><br><a href="mailto:info@oberland-elektroanlagen.de">info@oberland-elektroanlagen.de</a></p>
+          <p class="legal-note">Diese Seite ist eine Integrationsvorschau des Online-Konfigurators für Oberland Elektroanlagen und nicht die offizielle Live-Website.</p>
+        </article>
+        <article class="legal-card reveal" id="datenschutz">
+          <h3>Datenschutz</h3>
+          <p>Deine Angaben werden im Browser gespeichert und beim Absenden gebündelt per E-Mail an <strong>Thomas.Trumpp@gmail.com</strong> übermittelt. Für den Testversand nutzen wir den Formular-Dienst FormSubmit. Fotos werden in der Online-Version als Anhang übertragen.</p>
+          <p>Es werden keine Tracking-Cookies und keine externen Schriftarten geladen. Für den späteren Livebetrieb wird die Datenschutzerklärung gemeinsam mit Oberland Elektroanlagen abgestimmt.</p>
+          <p class="legal-note">Testversand über FormSubmit · Empfänger: Thomas.Trumpp@gmail.com</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <footer class="site-footer official-footer" id="kontakt">
     <div class="shell official-footer__grid">
       <div class="footer-brand">
@@ -230,27 +253,29 @@
       </div>
       <div class="footer-col">
         <h3>Leistungen</h3>
-        <a href="https://oberland-elektroanlagen.de/#KUNDENDIENST">Kundendienst</a>
-        <a href="https://oberland-elektroanlagen.de/#ELEKTRO-INSTALLATION">Elektroinstallation</a>
+        <a href="#konfigurator" data-open-service="reparatur">Kundendienst</a>
+        <a href="#konfigurator" data-open-service="installation">Elektroinstallation</a>
         <a href="#konfigurator" data-open-service="photovoltaik">Photovoltaik</a>
         <a href="#konfigurator" data-open-service="klima">Klimaanlagen</a>
-        <a href="https://oberland-elektroanlagen.de/#BELEUCHTUNG">Beleuchtung</a>
-        <a href="https://oberland-elektroanlagen.de/#ANTENNEN">Antennentechnik</a>
+        <a href="#leistungen">Beleuchtung</a>
+        <a href="#leistungen">Antennentechnik</a>
       </div>
-      <div class="footer-col footer-col--preview">
-        <h3>Vorschau</h3>
-        <a href="konzept.html">Eigenständiges Konzept</a>
-        <a href="#konfigurator">Konfigurator testen</a>
-        <p class="footer-note">Unverbindliche Integrationsvorschau. Preise und Angaben sind Orientierungswerte.</p>
+      <div class="footer-col">
+        <h3>Schnellzugriff</h3>
+        <a href="#konfigurator" data-open-service="reparatur">Reparatur melden</a>
+        <a href="#konfigurator" data-open-service="installation">Installation planen</a>
+        <a href="#konfigurator" data-open-service="photovoltaik">Photovoltaik planen</a>
+        <a href="#konfigurator" data-open-service="klima">Klima planen</a>
+        <p class="footer-note">Unverbindliche Preisorientierung. Persönliche Prüfung vor Ort.</p>
       </div>
     </div>
     <div class="official-footer__bar">
       <div class="shell official-footer__bar-inner">
         <span>© 2026 Oberland Elektroanlagen</span>
         <div>
-          <a href="https://oberland-elektroanlagen.de/kontakt-%c2%b7-impressum/">Kontakt · Impressum</a>
-          <a href="https://oberland-elektroanlagen.de/datenschutz/">Datenschutz</a>
-          <span>Konfigurator-Integration</span>
+          <a href="#impressum">Kontakt · Impressum</a>
+          <a href="#datenschutz">Datenschutz</a>
+          <span>Online-Konfigurator</span>
         </div>
       </div>
     </div>
@@ -310,18 +335,21 @@
         <div class="success-icon"><span data-icon="check"></span></div>
         <p class="eyebrow"><span class="status-dot"></span> Anfrage zusammengestellt</p>
         <h2 tabindex="-1">Stark. Das war's.</h2>
-        <p>Deine Angaben sind gebündelt. Im Livebetrieb geht die Anfrage jetzt direkt an Oberland Elektroanlagen – im Entwurf wird sie lokal gespeichert.</p>
+        <p>Deine Angaben sind gebündelt. Der Testversand geht direkt an Thomas.Trumpp@gmail.com.</p>
+        <p class="success-status" id="success-status" role="status"></p>
         <div class="success-summary" id="success-summary"></div>
         <div class="success-actions">
           <button class="button button--red" type="button" id="success-restart">Neue Konfiguration</button>
-          <a class="button button--ghost button--ghost-light" id="success-email" href="mailto:info@oberland-elektroanlagen.de">Anfrage per E-Mail</a>
+          <a class="button button--ghost button--ghost-light" id="success-email" href="mailto:Thomas.Trumpp@gmail.com">E-Mail-Programm öffnen</a>
+          <button class="button button--ghost button--ghost-light" type="button" id="success-copy">Zusammenfassung kopieren</button>
           <button class="button button--ghost button--ghost-light" type="button" data-close-configurator>Schließen</button>
         </div>
+        <p class="success-hint" id="success-hint">Beim ersten Test bitte einmal die Aktivierungsmail von FormSubmit im Postfach bestätigen. Danach werden alle Anfragen automatisch per E-Mail zugestellt.</p>
       </div>
     </div>
   </section>
 
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/config.js?v=3"></script>
+  <script src="assets/js/app.js?v=3"></script>
 </body>
 </html>
