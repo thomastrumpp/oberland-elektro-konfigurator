@@ -1,6 +1,6 @@
 # Oberland Elektroanlagen – Website & Konfigurator (Entwurf)
 
-Statischer erster Entwurf im Look der bestehenden Website von Oberland Elektroanlagen. Enthalten sind eine vollständige Landingpage und vier Einstiegskonfiguratoren mit Live-Kostenschätzung.
+Statischer Entwurf im Look der bestehenden Website von Oberland Elektroanlagen. Die Startseite zeigt den Konfigurator direkt in die offizielle Website-Struktur integriert. Der eigenständige, stärker zugespitzte Entwurf bleibt als Konzeptseite erhalten. Enthalten sind vier Einstiegskonfiguratoren mit Live-Kostenschätzung.
 
 ## Lokal starten
 
@@ -9,7 +9,7 @@ cd /home/tt/oberland-elektro-konfigurator
 python3 -m http.server 8000
 ```
 
-Danach `http://127.0.0.1:8000/` öffnen.
+Danach `http://127.0.0.1:8000/` öffnen. Die Konzeptseite liegt unter `http://127.0.0.1:8000/konzept.html`.
 
 ## GitHub-Pages-Vorschau
 
@@ -19,9 +19,12 @@ https://thomastrumpp.github.io/oberland-elektro-konfigurator/
 
 Die Seite ist mit `noindex, nofollow` markiert und soll nicht in Suchmaschinen erscheinen. Änderungen an `index.html`, `assets/` und Co. werden nach einem Push nach `main` automatisch neu veröffentlicht.
 
-## Versandfertige Einzeldatei
+## Versandfertige Einzeldateien
 
-`oberland-elektro-konfigurator.html` ist eine vollständig eigenständige Vorschau: CSS, JavaScript, Schriften und alle verwendeten Bilder sind direkt in der HTML eingebettet. Die Datei kann ohne Webserver per Doppelklick geöffnet, per E-Mail oder Messenger verschickt und auf einem beliebigen Rechner offline angesehen werden.
+- `oberland-integration.html` – Integrationsvorschau im offiziellen Website-Look
+- `oberland-elektro-konfigurator.html` – eigenständiger Konzeptentwurf
+
+Beide Dateien sind vollständig eigenständig: CSS, JavaScript, Schriften und alle verwendeten Bilder sind direkt eingebettet. Sie können ohne Webserver per Doppelklick geöffnet, per E-Mail oder Messenger verschickt und offline angesehen werden.
 
 Nach Änderungen an der Quelle neu bauen:
 
@@ -51,8 +54,10 @@ Die Fragen und Optionen werden ebenfalls dort definiert. Bedingte Schritte verwe
 
 ## Dateien
 
-- `index.html` – Landingpage und Konfigurator-Grundgerüst
+- `index.html` – Integrationsvorschau im offiziellen Website-Look
+- `konzept.html` – eigenständiger Konzeptentwurf
 - `assets/css/style.css` – gesamtes Design und responsive Regeln
+- `assets/css/integration.css` – Stile für die Einbettung in die offizielle Website
 - `assets/js/config.js` – Inhalte, Fragebäume, Preise
 - `assets/js/app.js` – Navigation, Wizard, Uploads, Review, lokale Speicherung
 - `assets/img/` – lokale Motive und Logo

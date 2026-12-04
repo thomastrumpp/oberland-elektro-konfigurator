@@ -5,46 +5,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e50007">
-  <meta name="description" content="Oberland Elektroanlagen – Elektroprojekte online konfigurieren und eine erste Kostenschätzung für Reparatur, Hausinstallation, Photovoltaik oder Klimaanlage erhalten.">
-  <title>Oberland Elektroanlagen – Projekt konfigurieren &amp; Preis schätzen</title>
+  <meta name="description" content="Integrationsvorschau: Oberland Elektroanlagen mit integriertem Online-Konfigurator für Reparatur, Elektroinstallation, Photovoltaik und Klimaanlagen.">
+  <title>Oberland Elektroanlagen – Konfigurator integriert</title>
   <link rel="icon" href="assets/img/logo.jpg">
   <link rel="preload" href="assets/fonts/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/poppins-regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/integration.css">
 </head>
-<body>
+<body class="integration-page">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-  <div class="topbar">
-    <div class="shell topbar__inner">
-      <span><span class="status-dot"></span> Elektriker für Bad Tölz &amp; das Oberland</span>
-      <div class="topbar__links">
-        <a href="tel:+4980414421488">08041 442 14 88</a>
-        <span class="topbar__divider"></span>
-        <a href="mailto:info@oberland-elektroanlagen.de">info@oberland-elektroanlagen.de</a>
-      </div>
+  <div class="official-topbar">
+    <div class="shell official-topbar__inner">
+      <span class="official-topbar__claim"><span class="status-dot"></span> Meisterbetrieb · Bad Tölz &amp; Oberland</span>
+      <a href="tel:+4917622656846">Tel. 0176 22656846</a>
     </div>
   </div>
 
-  <header class="site-header" id="site-header">
-    <div class="shell site-header__inner">
+  <header class="site-header official-header" id="site-header">
+    <div class="shell official-header__inner">
       <a class="brand" href="#top" aria-label="Oberland Elektroanlagen Startseite">
         <img src="assets/img/logo.jpg" width="700" height="166" alt="Oberland Elektroanlagen">
       </a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
-        <a href="#konfigurator">Konfigurator</a>
-        <a href="#leistungen">Leistungen</a>
-        <a href="#ablauf">So funktioniert's</a>
-        <a href="#kontakt">Kontakt</a>
+      <nav class="main-nav official-nav" id="main-nav" aria-label="Hauptnavigation">
+        <a href="https://oberland-elektroanlagen.de/#top">Leistungen</a>
+        <a class="is-active" href="#konfigurator">Konfigurator</a>
+        <a href="https://oberland-elektroanlagen.de/kontakt-%c2%b7-impressum/">Kontakt · Impressum</a>
+        <a href="https://oberland-elektroanlagen.de/datenschutz/">Datenschutz</a>
       </nav>
 
       <div class="header-actions">
-        <a class="header-phone" href="tel:+4980414421488">
-          <span class="header-phone__icon" data-icon="phone"></span>
-          <span>Direkt anrufen</span>
+        <a class="official-search" href="https://oberland-elektroanlagen.de/?s=" aria-label="Suche auf oberland-elektroanlagen.de">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
         </a>
-        <a class="button button--red button--small" href="#konfigurator" data-open-picker>Projekt starten</a>
+        <a class="button button--red button--small official-header__cta" href="#konfigurator" data-open-picker>Projekt konfigurieren</a>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen">
           <span></span><span></span><span></span>
         </button>
@@ -59,9 +56,10 @@
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="shell hero__inner">
         <div class="hero__content reveal">
+          <span class="integration-badge"><span class="status-dot"></span> Neu auf oberland-elektroanlagen.de</span>
           <p class="eyebrow"><span class="status-dot"></span> Elektrotechnik · Planung · Ausführung</p>
           <h1 id="hero-title">Dein Projekt.<br><span>Dein Plan.</span><br>Dein Preis.</h1>
-          <p class="hero__lead">Vier smarte Konfiguratoren für Reparatur, Elektroinstallation, Photovoltaik und Klima. In wenigen Minuten weißt du, welche Fragen wichtig sind – und in welchem Rahmen sich dein Projekt bewegt.</p>
+          <p class="hero__lead">Der neue Online-Projektplaner von Oberland Elektroanlagen: Vier smarte Konfiguratoren für Reparatur, Elektroinstallation, Photovoltaik und Klima – mit erster Kostenspanne in wenigen Minuten.</p>
           <div class="hero__actions">
             <a class="button button--red button--big" href="#konfigurator" data-open-picker>
               Jetzt konfigurieren
@@ -70,9 +68,9 @@
             <a class="hero__text-link" href="#ablauf">So funktioniert's <span data-icon="chevron-down"></span></a>
           </div>
           <div class="hero__stats" aria-label="Vorteile">
-            <div><strong>4</strong><span>Konfiguratoren</span></div>
-            <div><strong>≈ 2 Min.</strong><span>bis zur Schätzung</span></div>
-            <div><strong>1</strong><span>Ansprechpartner</span></div>
+            <div><strong>4</strong><span>Projekttypen</span></div>
+            <div><strong>≈ 2 Min.</strong><span>bis zur Orientierung</span></div>
+            <div><strong>100 %</strong><span>persönlich geprüft</span></div>
           </div>
         </div>
 
@@ -94,25 +92,57 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>Reparatur</span><i></i><span>Elektroinstallation</span><i></i><span>Photovoltaik</span><i></i><span>Klima &amp; Multisplit</span><i></i><span>Smart Home</span><i></i><span>Bad Tölz &amp; Oberland</span><i></i>
-        <span>Reparatur</span><i></i><span>Elektroinstallation</span><i></i><span>Photovoltaik</span><i></i><span>Klima &amp; Multisplit</span><i></i><span>Smart Home</span><i></i><span>Bad Tölz &amp; Oberland</span><i></i>
+        <span>Online-Konfigurator</span><i></i><span>Reparatur</span><i></i><span>Elektroinstallation</span><i></i><span>Photovoltaik</span><i></i><span>Klima &amp; Multisplit</span><i></i><span>Bad Tölz &amp; Oberland</span><i></i>
+        <span>Online-Konfigurator</span><i></i><span>Reparatur</span><i></i><span>Elektroinstallation</span><i></i><span>Photovoltaik</span><i></i><span>Klima &amp; Multisplit</span><i></i><span>Bad Tölz &amp; Oberland</span><i></i>
       </div>
     </div>
+
+    <section class="official-intro" aria-labelledby="official-intro-title">
+      <div class="shell official-intro__inner reveal">
+        <p class="official-intro__eyebrow">Elektriker · Elektrotechnik</p>
+        <p class="official-intro__location">rund um Bad Tölz und das Tölzer Oberland</p>
+        <div class="official-intro__rule" aria-hidden="true"><span></span><i data-icon="bolt"></i><span></span></div>
+        <h2 id="official-intro-title">wir installieren <span>smarte lösungen</span></h2>
+        <p class="official-intro__copy">Wir planen Ihr Elektrovorhaben von Anfang bis zum Ende und unterstützen Sie bei der Umsetzung Ihrer Ideen. Unsere umfangreiche Planungskompetenz hilft Ihnen, die beste Lösung für Ihr Bauvorhaben zu finden – online vorbereitet und persönlich begleitet.</p>
+        <div class="official-intro__meta">
+          <span><i data-icon="check"></i> Meisterbetrieb</span>
+          <span><i data-icon="check"></i> Persönliche Beratung</span>
+          <span><i data-icon="check"></i> Regional im Oberland</span>
+        </div>
+      </div>
+    </section>
 
     <section class="section section--services" id="konfigurator" aria-labelledby="services-title">
       <div class="shell">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow"><span class="status-dot"></span> Konfigurator</p>
-            <h2 id="services-title">Vier Wege.<br><span>Ein Ansprechpartner.</span></h2>
+            <p class="eyebrow"><span class="status-dot"></span> Neu · Online-Projektplaner</p>
+            <h2 id="services-title">Erst planen.<br><span>Dann sprechen wir.</span></h2>
           </div>
-          <p class="section-head__copy">Wähle dein Thema. Der Konfigurator stellt die richtigen Fragen, zeigt eine erste Kostenspanne und bündelt alles für deine Anfrage.</p>
+          <p class="section-head__copy">Wählen Sie Ihr Thema. Der Konfigurator stellt nur die relevanten Fragen, zeigt live eine erste Kostenspanne und bündelt alles für das persönliche Gespräch.</p>
         </div>
         <div class="service-grid" id="service-grid"></div>
         <div class="estimate-note reveal">
           <span class="estimate-note__icon" data-icon="info"></span>
           <p><strong>Transparent von Anfang an:</strong> Alle Preise sind unverbindliche Orientierungswerte inkl. 19 % MwSt. und ersetzen kein individuelles Angebot nach Besichtigung.</p>
         </div>
+      </div>
+    </section>
+
+    <section class="official-service-band" aria-label="Leistungen von Oberland Elektroanlagen">
+      <div class="shell official-service-band__grid reveal">
+        <article>
+          <p class="official-service-band__kicker">Kundendienst</p>
+          <h2>Kleine Reparatur.<br><span>Große Erleichterung.</span></h2>
+          <p>Schalter oder Steckdose versetzen, Leuchte montieren, FI-Fehler oder Kurzschluss? Beschreiben Sie uns das Problem direkt im Konfigurator – je konkreter die Angaben, desto schneller können wir helfen.</p>
+          <a class="official-service-band__link" href="#konfigurator" data-open-service="reparatur">Reparatur konfigurieren <span data-icon="arrow"></span></a>
+        </article>
+        <article>
+          <p class="official-service-band__kicker">EDV &amp; Verkabelung</p>
+          <h2>Ihr Netz.<br><span>Sauber geplant.</span></h2>
+          <p>Vom einzelnen Netzwerkanschluss bis zur strukturierten Cat7-Verkabelung: Wir denken Elektro, Daten und smarte Technik von Anfang an zusammen – passend zu Neubau, Sanierung und bestehendem Bestand.</p>
+          <a class="official-service-band__link" href="#konfigurator" data-open-service="installation">Installation planen <span data-icon="arrow"></span></a>
+        </article>
       </div>
     </section>
 
@@ -179,42 +209,50 @@
         </div>
         <div class="cta-band__actions">
           <a class="button button--dark button--big" href="#konfigurator" data-open-picker>Konfigurator starten <span data-icon="arrow"></span></a>
-          <a class="cta-band__phone" href="tel:+4980414421488"><span data-icon="phone"></span><span><small>Direkt anrufen</small>08041 442 14 88</span></a>
+          <a class="cta-band__phone" href="tel:+4917622656846"><span data-icon="phone"></span><span><small>Direkt anrufen</small>0176 22656846</span></a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" id="kontakt">
-    <div class="shell footer-grid">
+  <footer class="site-footer official-footer" id="kontakt">
+    <div class="shell official-footer__grid">
       <div class="footer-brand">
         <div class="footer-logo"><img src="assets/img/logo.jpg" width="700" height="166" alt="Oberland Elektroanlagen"></div>
-        <p>Wir installieren smarte Lösungen – rund um Bad Tölz und das Tölzer Oberland.</p>
+        <p>Elektro · Technik · Anlagen<br>südlich von München.</p>
         <div class="footer-stamp"><span class="status-dot"></span> Persönlich. Regional. Sauber.</div>
       </div>
       <div class="footer-col">
         <h3>Kontakt</h3>
         <p>Inh. Salvatore Di Giorgio<br>Eichmühlstraße 4<br>83646 Bad Tölz</p>
-        <a href="tel:+4980414421488">08041 442 14 88</a>
+        <a href="tel:+4917622656846">Tel. 0176 22656846</a>
         <a href="mailto:info@oberland-elektroanlagen.de">info@oberland-elektroanlagen.de</a>
       </div>
       <div class="footer-col">
         <h3>Leistungen</h3>
-        <a href="#konfigurator" data-open-service="reparatur">Reparatur &amp; Kundendienst</a>
-        <a href="#konfigurator" data-open-service="installation">Elektroinstallation</a>
+        <a href="https://oberland-elektroanlagen.de/#KUNDENDIENST">Kundendienst</a>
+        <a href="https://oberland-elektroanlagen.de/#ELEKTRO-INSTALLATION">Elektroinstallation</a>
         <a href="#konfigurator" data-open-service="photovoltaik">Photovoltaik</a>
         <a href="#konfigurator" data-open-service="klima">Klimaanlagen</a>
+        <a href="https://oberland-elektroanlagen.de/#BELEUCHTUNG">Beleuchtung</a>
+        <a href="https://oberland-elektroanlagen.de/#ANTENNEN">Antennentechnik</a>
       </div>
-      <div class="footer-col">
-        <h3>Rechtliches</h3>
-        <a href="#">Impressum</a>
-        <a href="#">Datenschutz</a>
-        <a href="#">Cookie-Einstellungen</a>
+      <div class="footer-col footer-col--preview">
+        <h3>Vorschau</h3>
+        <a href="konzept.html">Eigenständiges Konzept</a>
+        <a href="#konfigurator">Konfigurator testen</a>
+        <p class="footer-note">Unverbindliche Integrationsvorschau. Preise und Angaben sind Orientierungswerte.</p>
       </div>
     </div>
-    <div class="shell footer-bottom">
-      <span>© 2026 Oberland Elektroanlagen</span>
-      <span>Entwurf – Preise und Angaben sind unverbindlich.</span>
+    <div class="official-footer__bar">
+      <div class="shell official-footer__bar-inner">
+        <span>© 2026 Oberland Elektroanlagen</span>
+        <div>
+          <a href="https://oberland-elektroanlagen.de/kontakt-%c2%b7-impressum/">Kontakt · Impressum</a>
+          <a href="https://oberland-elektroanlagen.de/datenschutz/">Datenschutz</a>
+          <span>Konfigurator-Integration</span>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -234,7 +272,7 @@
           <div class="config-progress"><span id="config-progress-fill"></span></div>
         </div>
         <div class="config-top__actions">
-          <a class="config-phone" href="tel:+4980414421488"><span data-icon="phone"></span> Direkt anrufen</a>
+          <a class="config-phone" href="tel:+4917622656846"><span data-icon="phone"></span> Direkt anrufen</a>
           <button class="config-close" type="button" data-close-configurator aria-label="Konfigurator schließen"><span data-icon="close"></span></button>
         </div>
       </header>

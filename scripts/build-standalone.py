@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one self-contained HTML file for offline preview and sharing."""
+"""Build self-contained HTML files for offline preview and sharing."""
 
 from __future__ import annotations
 
@@ -11,8 +11,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-INDEX = ROOT / "index.html"
-OUTPUT = ROOT / "oberland-elektro-konfigurator.html"
+PAGES = (
+    (ROOT / "konzept.html", ROOT / "oberland-elektro-konfigurator.html"),
+    (ROOT / "index.html", ROOT / "oberland-integration.html"),
+)
 
 MIME_TYPES = {
     ".jpg": "image/jpeg",
@@ -43,12 +45,12 @@ def data_uri(path: Path) -> str:
     return f"data:{mime};base64,{encoded}"
 
 
-def inline_css(css: str) -> str:
+def inline_css(css: str, base_dir: Path) -> str:
     def replace_url(match: re.Match[str]) -> str:
         reference = match.group(2).strip()
         if reference.startswith(("data:", "http://", "https://")):
             return match.group(0)
-        path = asset_path(reference, ROOT / "assets" / "css")
+        path = asset_path(reference, base_dir)
         return f"url('{data_uri(path)}')"
 
     return re.sub(
@@ -68,8 +70,8 @@ def inline_asset_references(source: str) -> str:
     return re.sub(r"(assets/[^'\"\s)]+)", replace_reference, source)
 
 
-def build() -> Path:
-    html = INDEX.read_text(encoding="utf-8")
+def build(page: Path, output: Path) -> Path:
+    html = page.read_text(encoding="utf-8")
 
     html = re.sub(r"\s*<link rel=\"preload\"[^>]+>\s*", "\n  ", html)
     html = re.sub(
@@ -78,10 +80,14 @@ def build() -> Path:
         html,
     )
 
-    css = (ROOT / "assets" / "css" / "style.css").read_text(encoding="utf-8")
+    def inline_stylesheet(match: re.Match[str]) -> str:
+        css_path = asset_path(match.group(1))
+        css = inline_css(css_path.read_text(encoding="utf-8"), css_path.parent)
+        return f"<style>\n{css}\n  </style>"
+
     html = re.sub(
-        r'<link rel="stylesheet" href="assets/css/style\.css">',
-        lambda _match: f"<style>\n{inline_css(css)}\n  </style>",
+        r'<link rel="stylesheet" href="(assets/css/[^"]+)">',
+        inline_stylesheet,
         html,
     )
 
@@ -114,14 +120,15 @@ def build() -> Path:
     if remaining:
         raise RuntimeError(f"Un-inlined asset references remain: {remaining}")
 
-    OUTPUT.write_text(html, encoding="utf-8")
-    return OUTPUT
+    output.write_text(html, encoding="utf-8")
+    return output
 
 
 if __name__ == "__main__":
     try:
-        output = build()
+        outputs = [build(page, output) for page, output in PAGES]
     except Exception as error:
         print(f"Build failed: {error}", file=sys.stderr)
         raise
-    print(f"Built {output} ({output.stat().st_size / 1024 / 1024:.2f} MiB)")
+    for output in outputs:
+        print(f"Built {output} ({output.stat().st_size / 1024 / 1024:.2f} MiB)")
