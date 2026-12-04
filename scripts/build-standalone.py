@@ -117,10 +117,12 @@ def build(page: Path, output: Path) -> Path:
         flags=re.IGNORECASE,
     )
 
-    remaining = re.findall(r"assets/[^'\"\s)]+", html)
+    # Absolute https://.../assets/... URLs (Open Graph, Twitter) are legitimate.
+    remaining = re.findall(r"(?<![/\w.-])assets/[^'\"\s)]+", html)
     if remaining:
         raise RuntimeError(f"Un-inlined asset references remain: {remaining}")
 
+    html = "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
     output.write_text(html, encoding="utf-8")
     return output
 

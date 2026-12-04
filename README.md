@@ -30,6 +30,19 @@ https://thomastrumpp.github.io/oberland-elektro-konfigurator/
 
 Die Seite ist mit `noindex, nofollow` markiert und soll nicht in Suchmaschinen erscheinen. Änderungen an `index.html`, `assets/` und Co. werden nach einem Push nach `main` automatisch neu veröffentlicht.
 
+### SEO der Vorschau
+
+Die Vorschau enthält trotz `noindex` alle Signale, die später auf der offiziellen Domain übernommen werden können:
+
+- Keyword- und lokaler Title, Meta-Description, Canonical, Open-Graph- und Twitter-Card-Daten
+- eigenes 1200 × 630 Social-Sharing-Bild
+- `Electrician`-/`LocalBusiness`-, `WebPage`, `ImageObject`, `WebSite`- und `FAQPage`-JSON-LD
+- sichtbarer FAQ-Bereich mit sechs typischen Kundenfragen
+- lokale Keyword-Signale für Bad Tölz, Tölzer Oberland und den Landkreis
+- Bildabmessungen, Lazy Loading und Preload des Hero-Bildes
+
+Die `noindex`-Markierung bleibt bewusst bestehen: Die GitHub-Vorschau soll nicht mit der offiziellen Website konkurrieren. Für die Live-SEO zählt ausschließlich `https://oberland-elektroanlagen.de/`.
+
 ## Versandfertige Einzeldateien
 
 - `oberland-integration.html` – Integrationsvorschau im offiziellen Website-Look
@@ -51,6 +64,7 @@ Der Build prüft beim Erzeugen, dass keine externen lokalen Dateiverweise übrig
 - **Haus & Wohnung:** Neubau/Sanierung, Gebäudetyp, Wohnungszahl bei Mehrfamilienhaus, Fläche, Ausbaustufe, Extras, Zählerschrank, Zeitplan, Pläne, Kontakt
 - **Photovoltaik:** Dachfläche oder Wunsch-kWp, Dachform, Ausrichtung, Neigung, Verschattung, Verbrauch, Speicher, Extras, Gerüst, Zählerschrank, Dachfotos, Zeitplan, Kontakt
 - **Klima:** Einzel- oder Multisplit, Anzahl Räume, Fläche, Gebäudetyp, Kühlen/Heizen, Dämmung, Außengerät, vorhandene Leitungen, Fotos, Zeitplan, Kontakt
+- **Service & Technik:** Netzwerk, Haushaltsgeräte, Beleuchtung, SAT, Lüftung, Alarm, Telefon, DGUV/VDE-Prüfung und CAD – jeweils mit passenden Detailfragen und Preisspanne
 
 ## E-Mail-Versand im Testbetrieb
 
