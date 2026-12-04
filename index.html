@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e50007">
+  <meta name="description" content="Oberland Elektroanlagen – Elektroprojekte online konfigurieren und eine erste Kostenschätzung für Reparatur, Hausinstallation, Photovoltaik oder Klimaanlage erhalten.">
+  <title>Oberland Elektroanlagen – Projekt konfigurieren &amp; Preis schätzen</title>
+  <link rel="icon" href="assets/img/logo.jpg">
+  <link rel="preload" href="assets/fonts/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-400.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <div class="topbar">
+    <div class="shell topbar__inner">
+      <span><span class="status-dot"></span> Elektriker für Bad Tölz &amp; das Oberland</span>
+      <div class="topbar__links">
+        <a href="tel:+4980414421488">08041 442 14 88</a>
+        <span class="topbar__divider"></span>
+        <a href="mailto:info@oberland-elektroanlagen.de">info@oberland-elektroanlagen.de</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="#top" aria-label="Oberland Elektroanlagen Startseite">
+        <img src="assets/img/logo.jpg" width="700" height="166" alt="Oberland Elektroanlagen">
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation">
+        <a href="#konfigurator">Konfigurator</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#ablauf">So funktioniert's</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+4980414421488">
+          <span class="header-phone__icon" data-icon="phone"></span>
+          <span>Direkt anrufen</span>
+        </a>
+        <a class="button button--red button--small" href="#konfigurator" data-open-picker>Projekt starten</a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü öffnen">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="shell hero__inner">
+        <div class="hero__content reveal">
+          <p class="eyebrow"><span class="status-dot"></span> Elektrotechnik · Planung · Ausführung</p>
+          <h1 id="hero-title">Dein Projekt.<br><span>Dein Plan.</span><br>Dein Preis.</h1>
+          <p class="hero__lead">Vier smarte Konfiguratoren für Reparatur, Elektroinstallation, Photovoltaik und Klima. In wenigen Minuten weißt du, welche Fragen wichtig sind – und in welchem Rahmen sich dein Projekt bewegt.</p>
+          <div class="hero__actions">
+            <a class="button button--red button--big" href="#konfigurator" data-open-picker>
+              Jetzt konfigurieren
+              <span class="button__arrow" data-icon="arrow"></span>
+            </a>
+            <a class="hero__text-link" href="#ablauf">So funktioniert's <span data-icon="chevron-down"></span></a>
+          </div>
+          <div class="hero__stats" aria-label="Vorteile">
+            <div><strong>4</strong><span>Konfiguratoren</span></div>
+            <div><strong>≈ 2 Min.</strong><span>bis zur Schätzung</span></div>
+            <div><strong>1</strong><span>Ansprechpartner</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal" aria-label="Schnellzugriff auf die Konfiguratoren">
+          <div class="hero-panel__top">
+            <span class="hero-panel__live"><span class="status-dot"></span> Live-Konfigurator</span>
+            <span class="hero-panel__code">OE / 2026</span>
+          </div>
+          <p class="hero-panel__title">Was steht an?</p>
+          <div class="hero-panel__list" id="hero-service-list"></div>
+          <div class="hero-panel__footer">
+            <span>Preisorientierung inkl. MwSt.</span>
+            <span class="hero-panel__bolt" data-icon="bolt"></span>
+          </div>
+        </aside>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span></span></div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Reparatur</span><i></i><span>Elektroinstallation</span><i></i><span>Photovoltaik</span><i></i><span>Klima &amp; Multisplit</span><i></i><span>Smart Home</span><i></i><span>Bad Tölz &amp; Oberland</span><i></i>
+        <span>Reparatur</span><i></i><span>Elektroinstallation</span><i></i><span>Photovoltaik</span><i></i><span>Klima &amp; Multisplit</span><i></i><span>Smart Home</span><i></i><span>Bad Tölz &amp; Oberland</span><i></i>
+      </div>
+    </div>
+
+    <section class="section section--services" id="konfigurator" aria-labelledby="services-title">
+      <div class="shell">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> Konfigurator</p>
+            <h2 id="services-title">Vier Wege.<br><span>Ein Ansprechpartner.</span></h2>
+          </div>
+          <p class="section-head__copy">Wähle dein Thema. Der Konfigurator stellt die richtigen Fragen, zeigt eine erste Kostenspanne und bündelt alles für deine Anfrage.</p>
+        </div>
+        <div class="service-grid" id="service-grid"></div>
+        <div class="estimate-note reveal">
+          <span class="estimate-note__icon" data-icon="info"></span>
+          <p><strong>Transparent von Anfang an:</strong> Alle Preise sind unverbindliche Orientierungswerte inkl. 19 % MwSt. und ersetzen kein individuelles Angebot nach Besichtigung.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--why" id="warum" aria-labelledby="why-title">
+      <div class="shell why-grid">
+        <div class="why-visual reveal">
+          <img src="assets/img/electric-panel-web.jpg" alt="Elektrotechniker von Oberland Elektroanlagen bei der Arbeit am Verteiler" loading="lazy">
+          <div class="why-visual__tag"><span class="status-dot"></span> Persönlich vor Ort</div>
+          <div class="why-visual__badge"><strong>100%</strong><span>regional</span></div>
+        </div>
+        <div class="why-copy reveal">
+          <p class="eyebrow eyebrow--dark"><span class="status-dot"></span> Warum Oberland</p>
+          <h2 id="why-title">Nicht irgendein<br><span>Elektriker.</span></h2>
+          <p>Salvatore Di Giorgio plant und begleitet dein Projekt aus einer Hand – von der ersten Frage über die Elektroplanung bis zur sauberen Ausführung. Regional, persönlich und mit einem klaren Blick für das, was wirklich Sinn macht.</p>
+          <div class="why-list">
+            <div><span class="why-list__icon" data-icon="compass"></span><div><strong>Planung mit Weitblick</strong><span>Neubau, Sanierung, Smart Home und Zukunftstechnik zusammen gedacht.</span></div></div>
+            <div><span class="why-list__icon" data-icon="shield"></span><div><strong>Sicherheit nach Norm</strong><span>VDE-orientierte Ausführung und Prüfungen nach DGUV V3.</span></div></div>
+            <div><span class="why-list__icon" data-icon="pin"></span><div><strong>Kurze Wege im Oberland</strong><span>Bad Tölz, Wolfratshausen und die Region – persönlich erreichbar.</span></div></div>
+          </div>
+          <a class="button button--dark" href="#konfigurator">Projekt konfigurieren <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--process" id="ablauf" aria-labelledby="process-title">
+      <div class="shell">
+        <div class="section-head section-head--center reveal">
+          <div>
+            <p class="eyebrow"><span class="status-dot"></span> So funktioniert's</p>
+            <h2 id="process-title">In drei Schritten<br><span>zum klaren Plan.</span></h2>
+          </div>
+        </div>
+        <div class="process-grid">
+          <article class="process-card reveal">
+            <span class="process-card__num">01</span>
+            <span class="process-card__icon" data-icon="sliders"></span>
+            <h3>Konfigurieren</h3>
+            <p>Beantworte die wichtigsten Fragen zu deinem Projekt. Die Kostenspanne aktualisiert sich live.</p>
+            <span class="process-card__time">ca. 2 Minuten</span>
+          </article>
+          <article class="process-card reveal">
+            <span class="process-card__num">02</span>
+            <span class="process-card__icon" data-icon="message"></span>
+            <h3>Rückmeldung</h3>
+            <p>Deine Angaben landen gebündelt bei Oberland Elektroanlagen. Offene Punkte werden persönlich geklärt.</p>
+            <span class="process-card__time">innerhalb 1–2 Werktagen</span>
+          </article>
+          <article class="process-card reveal">
+            <span class="process-card__num">03</span>
+            <span class="process-card__icon" data-icon="calendar"></span>
+            <h3>Vor-Ort-Termin</h3>
+            <p>Nach der Besichtigung bekommst du ein konkretes Angebot und einen passenden Termin.</p>
+            <span class="process-card__time">verbindlich &amp; transparent</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band" aria-labelledby="cta-title">
+      <div class="shell cta-band__inner reveal">
+        <div>
+          <p class="eyebrow eyebrow--dark"><span class="status-dot"></span> Bereit?</p>
+          <h2 id="cta-title">Bereit für einen<br><span>klaren Plan?</span></h2>
+        </div>
+        <div class="cta-band__actions">
+          <a class="button button--dark button--big" href="#konfigurator" data-open-picker>Konfigurator starten <span data-icon="arrow"></span></a>
+          <a class="cta-band__phone" href="tel:+4980414421488"><span data-icon="phone"></span><span><small>Direkt anrufen</small>08041 442 14 88</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="kontakt">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><img src="assets/img/logo.jpg" width="700" height="166" alt="Oberland Elektroanlagen"></div>
+        <p>Wir installieren smarte Lösungen – rund um Bad Tölz und das Tölzer Oberland.</p>
+        <div class="footer-stamp"><span class="status-dot"></span> Persönlich. Regional. Sauber.</div>
+      </div>
+      <div class="footer-col">
+        <h3>Kontakt</h3>
+        <p>Inh. Salvatore Di Giorgio<br>Eichmühlstraße 4<br>83646 Bad Tölz</p>
+        <a href="tel:+4980414421488">08041 442 14 88</a>
+        <a href="mailto:info@oberland-elektroanlagen.de">info@oberland-elektroanlagen.de</a>
+      </div>
+      <div class="footer-col">
+        <h3>Leistungen</h3>
+        <a href="#konfigurator" data-open-service="reparatur">Reparatur &amp; Kundendienst</a>
+        <a href="#konfigurator" data-open-service="installation">Elektroinstallation</a>
+        <a href="#konfigurator" data-open-service="photovoltaik">Photovoltaik</a>
+        <a href="#konfigurator" data-open-service="klima">Klimaanlagen</a>
+      </div>
+      <div class="footer-col">
+        <h3>Rechtliches</h3>
+        <a href="#">Impressum</a>
+        <a href="#">Datenschutz</a>
+        <a href="#">Cookie-Einstellungen</a>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>© 2026 Oberland Elektroanlagen</span>
+      <span>Entwurf – Preise und Angaben sind unverbindlich.</span>
+    </div>
+  </footer>
+
+  <section class="configurator" id="configurator-panel" aria-hidden="true" aria-labelledby="config-title">
+    <div class="configurator__backdrop" data-close-configurator></div>
+    <div class="config-shell" role="dialog" aria-modal="true" aria-labelledby="config-title">
+      <header class="config-top">
+        <div class="config-top__brand">
+          <span class="config-top__mark" data-icon="bolt"></span>
+          <div>
+            <span class="config-top__eyebrow" id="config-eyebrow">Oberland Konfigurator</span>
+            <h2 id="config-title">Projekt konfigurieren</h2>
+          </div>
+        </div>
+        <div class="config-top__progress">
+          <span id="config-step-label">Schritt 1</span>
+          <div class="config-progress"><span id="config-progress-fill"></span></div>
+        </div>
+        <div class="config-top__actions">
+          <a class="config-phone" href="tel:+4980414421488"><span data-icon="phone"></span> Direkt anrufen</a>
+          <button class="config-close" type="button" data-close-configurator aria-label="Konfigurator schließen"><span data-icon="close"></span></button>
+        </div>
+      </header>
+
+      <div class="config-body" id="config-body">
+        <div class="config-main">
+          <div class="config-stage" id="config-stage"></div>
+          <div class="config-nav" id="config-nav">
+            <button class="button button--ghost" type="button" id="config-back"><span data-icon="arrow-left"></span> Zurück</button>
+            <button class="button button--red" type="button" id="config-next">Weiter <span data-icon="arrow"></span></button>
+          </div>
+        </div>
+        <aside class="quote-panel" aria-live="polite">
+          <div class="quote-panel__head">
+            <div>
+              <span class="quote-panel__eyebrow"><span class="status-dot"></span> Live-Schätzung</span>
+              <h3>Dein Preisrahmen</h3>
+            </div>
+            <span class="quote-panel__icon" data-icon="calculator"></span>
+          </div>
+          <div class="quote-lines" id="quote-lines"></div>
+          <div class="quote-total">
+            <span>Orientierung</span>
+            <strong id="quote-total" class="is-empty">Noch offen</strong>
+          </div>
+          <p class="quote-note" id="quote-note">Beantworte die ersten Fragen – die Schätzung erscheint automatisch.</p>
+          <div class="quote-panel__foot">
+            <span data-icon="shield"></span>
+            <span>Unverbindlich · inkl. 19 % MwSt.</span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="config-success" id="config-success" hidden>
+        <div class="success-icon"><span data-icon="check"></span></div>
+        <p class="eyebrow"><span class="status-dot"></span> Anfrage zusammengestellt</p>
+        <h2 tabindex="-1">Stark. Das war's.</h2>
+        <p>Deine Angaben sind gebündelt. Im Livebetrieb geht die Anfrage jetzt direkt an Oberland Elektroanlagen – im Entwurf wird sie lokal gespeichert.</p>
+        <div class="success-summary" id="success-summary"></div>
+        <div class="success-actions">
+          <button class="button button--red" type="button" id="success-restart">Neue Konfiguration</button>
+          <a class="button button--ghost button--ghost-light" id="success-email" href="mailto:info@oberland-elektroanlagen.de">Anfrage per E-Mail</a>
+          <button class="button button--ghost button--ghost-light" type="button" data-close-configurator>Schließen</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
