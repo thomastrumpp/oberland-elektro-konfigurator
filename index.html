@@ -11,8 +11,8 @@
   <link rel="preload" href="assets/fonts/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-400.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=3">
-  <link rel="stylesheet" href="assets/css/integration.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/integration.css?v=6">
 </head>
 <body class="integration-page">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -20,7 +20,7 @@
   <div class="official-topbar">
     <div class="shell official-topbar__inner">
       <span class="official-topbar__claim"><span class="status-dot"></span> Meisterbetrieb · Bad Tölz &amp; Oberland</span>
-      <a href="tel:+4917622656846">Tel. 0176 22656846</a>
+      <a href="#konfigurator" data-open-picker>Projekt konfigurieren <span data-icon="arrow"></span></a>
     </div>
   </div>
 
@@ -126,27 +126,186 @@
       </div>
     </section>
 
-    <section class="official-service-band" id="leistungen" aria-label="Leistungen von Oberland Elektroanlagen">
-      <div class="shell official-service-band__grid reveal">
-        <article>
-          <p class="official-service-band__kicker">Kundendienst</p>
-          <h2>Kleine Reparatur.<br><span>Große Erleichterung.</span></h2>
-          <p>Schalter oder Steckdose versetzen, Leuchte montieren, FI-Fehler oder Kurzschluss? Beschreiben Sie uns das Problem direkt im Konfigurator – je konkreter die Angaben, desto schneller können wir helfen.</p>
-          <a class="official-service-band__link" href="#konfigurator" data-open-service="reparatur">Reparatur konfigurieren <span data-icon="arrow"></span></a>
-        </article>
-        <article>
-          <p class="official-service-band__kicker">EDV &amp; Verkabelung</p>
-          <h2>Ihr Netz.<br><span>Sauber geplant.</span></h2>
-          <p>Vom einzelnen Netzwerkanschluss bis zur strukturierten Cat7-Verkabelung: Wir denken Elektro, Daten und smarte Technik von Anfang an zusammen – passend zu Neubau, Sanierung und bestehendem Bestand.</p>
-          <a class="official-service-band__link" href="#konfigurator" data-open-service="installation">Installation planen <span data-icon="arrow"></span></a>
-        </article>
+    <section class="official-services" id="leistungen" aria-labelledby="all-services-title">
+      <div class="shell official-services__head reveal">
+        <div>
+          <p class="eyebrow"><span class="status-dot"></span> Leistungen</p>
+          <h2 id="all-services-title">Alles rund um<br><span>Elektro.</span></h2>
+        </div>
+        <div class="official-services__intro">
+          <p>Von der schnellen Reparatur über die komplette Gebäudeinstallation bis zu Netzwerk, Beleuchtung, Prüfung und Sicherheitstechnik: Wir planen Ihr Elektrovorhaben von Anfang bis zum Ende und begleiten die Umsetzung.</p>
+          <a class="button button--red" href="#konfigurator" data-open-picker>Projekt konfigurieren <span data-icon="arrow"></span></a>
+        </div>
+      </div>
+
+      <article class="service-chapter service-chapter--kundendienst">
+        <div class="shell service-chapter__inner reveal">
+          <div class="service-chapter__title">
+            <span class="service-chapter__no">01</span>
+            <p class="service-chapter__kicker">Kundendienst &amp; EDV-Verkabelung</p>
+            <h3>Wenn es klemmt,<br><span>kommen wir in Gang.</span></h3>
+            <p>Schalter, Steckdose, Leuchte, FI-Fehler oder Kurzschluss? Beschreiben Sie uns das Problem direkt im Konfigurator. Je konkreter die Angaben, desto wahrscheinlicher lösen wir es schon beim ersten Termin.</p>
+            <a class="service-chapter__cta" href="#konfigurator" data-open-service="reparatur">Reparatur konfigurieren <span data-icon="arrow"></span></a>
+          </div>
+          <div class="service-chapter__cards">
+            <div class="service-chapter__card">
+              <span data-icon="wrench"></span>
+              <h4>Kundendienst</h4>
+              <p>Fehlersuche, Reparatur und Änderungen an Ihrer Elektroinstallation – persönlich im Landkreis Bad Tölz-Wolfratshausen.</p>
+            </div>
+            <div class="service-chapter__card">
+              <span data-icon="network"></span>
+              <h4>EDV-Verkabelung</h4>
+              <p>Strukturierte Netzwerke mit Cat6/Cat7, sauber dokumentiert und passend zu Ihrer IT-Infrastruktur.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-chapter service-chapter--split">
+        <div class="shell service-chapter__split reveal">
+          <figure class="service-chapter__photo">
+            <img src="assets/img/original-hausgeraete.jpg" alt="Hochwertige Haushaltsgeräte für Küche und Hauswirtschaft" loading="lazy">
+          </figure>
+          <div class="service-chapter__copy">
+            <span class="service-chapter__no">02</span>
+            <p class="service-chapter__kicker">Verkauf &amp; Montage von Haushaltsgeräten</p>
+            <h3>Neue Geräte.<br><span>Direkt einsatzbereit.</span></h3>
+            <p>Waschmaschine, Trockner, Spülmaschine, Kühlschrank oder Elektroherd: Wir beraten Sie, erstellen ein Angebot und übernehmen nach der Beauftragung den Einbau. Das Altgerät wird auf Wunsch entsorgt.</p>
+            <div class="service-brands" aria-label="Mögliche Hersteller">
+              <span>Siemens</span><span>AEG</span><span>Bosch</span><span>u. v. m.</span>
+            </div>
+            <a class="service-chapter__cta service-chapter__cta--dark" href="#konfigurator" data-open-picker>Projekt besprechen <span data-icon="arrow"></span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="service-chapter service-chapter--columns service-chapter--dark">
+        <div class="shell reveal">
+          <div class="service-chapter__columns-head">
+            <span class="service-chapter__no">03</span>
+            <p class="service-chapter__kicker">Installation · Elektrotechnik · Kundendienst</p>
+            <h3>Geplant. Geprüft.<br><span>Sicher umgesetzt.</span></h3>
+          </div>
+          <div class="service-trio">
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="shield"></span>
+              <h4>VDE-Prüfungen</h4>
+              <p>Elektrische Anlagen und Geräte nach den aktuell gültigen Vorgaben prüfen und dokumentieren.</p>
+            </div>
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="tools"></span>
+              <h4>Kundendienst</h4>
+              <p>Vollumfänglicher Service für Ihre Elektrogeräte und Anlagen – schnell, kompetent und persönlich.</p>
+            </div>
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="bolt"></span>
+              <h4>Elektroinstallation</h4>
+              <p>Neubau und Renovierung: Leitungen, Verteiler und Zählerplätze fachgerecht auf den neuesten Stand bringen.</p>
+            </div>
+          </div>
+          <a class="service-chapter__cta" href="#konfigurator" data-open-service="installation">Installation konfigurieren <span data-icon="arrow"></span></a>
+        </div>
+      </article>
+
+      <article class="service-chapter service-chapter--columns service-chapter--red">
+        <div class="shell reveal">
+          <div class="service-chapter__columns-head">
+            <span class="service-chapter__no">04</span>
+            <p class="service-chapter__kicker">Verkabelungen · CAD · Beleuchtung</p>
+            <h3>Geplant mit System.<br><span>Licht mit Wirkung.</span></h3>
+          </div>
+          <div class="service-trio">
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="network"></span>
+              <h4>EDV-Verkabelung</h4>
+              <p>Netzwerkdosen, Kabel und Geräte nach einem durchgängigen Standard – von Cat6 bis Cat7.</p>
+            </div>
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="compass"></span>
+              <h4>CAD-Planung</h4>
+              <p>Planung und Ausschreibungen mit klarer Dokumentation für Bauherr, Architektur und Ausführung.</p>
+            </div>
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="bulb"></span>
+              <h4>Beleuchtungsanlagen</h4>
+              <p>Stromsparende und effiziente Lichtlösungen – inklusive Umstieg auf LED und Smart-Home-Anwendungen.</p>
+            </div>
+          </div>
+          <a class="service-chapter__cta" href="#konfigurator" data-open-service="installation">Beleuchtung &amp; Technik planen <span data-icon="arrow"></span></a>
+        </div>
+      </article>
+
+      <article class="service-chapter service-chapter--columns service-chapter--light">
+        <div class="shell reveal">
+          <div class="service-chapter__columns-head">
+            <span class="service-chapter__no">05</span>
+            <p class="service-chapter__kicker">Prüfungen · Antennen · Geräte</p>
+            <h3>Geprüft. Empfangen.<br><span>Gut versorgt.</span></h3>
+          </div>
+          <div class="service-trio">
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="check"></span>
+              <h4>DGUV V3</h4>
+              <p>Prüfung Ihrer Elektrogeräte nach den aktuell gültigen Gesetzesvorgaben – schnell und zuverlässig.</p>
+            </div>
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="air"></span>
+              <h4>SAT-Anlagen &amp; Antennen</h4>
+              <p>Installation Ihrer SAT- oder Kabelanlage inklusive Einrichtung der Fernseher.</p>
+            </div>
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="kitchen"></span>
+              <h4>Haushaltsgeräte</h4>
+              <p>Verkauf, Montage und Instandhaltung – vom einzelnen Gerät bis zur kompletten Küche.</p>
+            </div>
+          </div>
+          <a class="service-chapter__cta service-chapter__cta--dark" href="#konfigurator" data-open-service="reparatur">Prüfung oder Reparatur starten <span data-icon="arrow"></span></a>
+        </div>
+      </article>
+
+      <article class="service-chapter service-chapter--columns service-chapter--phone">
+        <div class="shell reveal">
+          <div class="service-chapter__columns-head">
+            <span class="service-chapter__no">06</span>
+            <p class="service-chapter__kicker">Anlagen für Lüftung · Sicherheit · Telefon</p>
+            <h3>Frischluft. Schutz.<br><span>Verbindung.</span></h3>
+          </div>
+          <div class="service-trio">
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="air"></span>
+              <h4>Lüftungsanlagen</h4>
+              <p>Dezentrale Lüftung für energieoptimierte Häuser – zuverlässig installiert und vollumfänglich betreut.</p>
+            </div>
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="shield"></span>
+              <h4>Alarmanlagen</h4>
+              <p>Sicherheitstechnik, die zu Gebäude und Nutzung passt – geplant, installiert und erklärt.</p>
+            </div>
+            <div class="service-trio__item">
+              <span class="service-trio__icon" data-icon="phone"></span>
+              <h4>Telefonanlagen</h4>
+              <p>Planung und Ausschreibung moderner Telefonie für Wohnen, Büro und Gewerbe.</p>
+            </div>
+          </div>
+          <a class="service-chapter__cta" href="#konfigurator" data-open-picker>Projekt konfigurieren <span data-icon="arrow"></span></a>
+        </div>
+      </article>
+
+      <div class="service-locale">
+        <div class="shell service-locale__inner reveal">
+          <p class="service-chapter__kicker">Bad Tölz &amp; das Tölzer Oberland</p>
+          <h3>Kurze Wege.<br><span>Klare Absprachen.</span></h3>
+          <p>Wir kennen die Region und die Anlagen vor Ort. Genau deshalb beginnt auch jedes Projekt mit einem sauberen Plan – nicht mit einem spontanen Anruf.</p>
+          <a class="button button--red button--big" href="#konfigurator" data-open-picker>Jetzt Projekt konfigurieren <span data-icon="arrow"></span></a>
+        </div>
       </div>
     </section>
 
     <section class="section section--why" id="warum" aria-labelledby="why-title">
       <div class="shell why-grid">
         <div class="why-visual reveal">
-          <img src="assets/img/electric-panel-web.jpg" alt="Elektrotechniker von Oberland Elektroanlagen bei der Arbeit am Verteiler" loading="lazy">
+          <img src="assets/img/original-beratung.jpg" alt="Salvatore Di Giorgio von Oberland Elektroanlagen bei der persönlichen Beratung" loading="lazy">
           <div class="why-visual__tag"><span class="status-dot"></span> Persönlich vor Ort</div>
           <div class="why-visual__badge"><strong>100%</strong><span>regional</span></div>
         </div>
@@ -206,7 +365,7 @@
         </div>
         <div class="cta-band__actions">
           <a class="button button--dark button--big" href="#konfigurator" data-open-picker>Konfigurator starten <span data-icon="arrow"></span></a>
-          <a class="cta-band__phone" href="tel:+4917622656846"><span data-icon="phone"></span><span><small>Direkt anrufen</small>0176 22656846</span></a>
+          <a class="cta-band__phone" href="#leistungen"><span data-icon="arrow"></span><span><small>Alle Leistungen</small>im Überblick ansehen</span></a>
         </div>
       </div>
     </section>
@@ -225,7 +384,7 @@
         <article class="legal-card reveal" id="impressum">
           <h3>Impressum</h3>
           <p><strong>Oberland Elektroanlagen</strong><br>Inh. Salvatore Di Giorgio<br>Eichmühlstraße 4<br>83646 Bad Tölz</p>
-          <p><a href="tel:+4917622656846">Tel. 0176 22656846</a><br><a href="mailto:info@oberland-elektroanlagen.de">info@oberland-elektroanlagen.de</a></p>
+          <p><span class="contact-phone">Tel. 0176 22656846</span><br><a href="mailto:info@oberland-elektroanlagen.de">info@oberland-elektroanlagen.de</a></p>
           <p class="legal-note">Diese Seite ist eine Integrationsvorschau des Online-Konfigurators für Oberland Elektroanlagen und nicht die offizielle Live-Website.</p>
         </article>
         <article class="legal-card reveal" id="datenschutz">
@@ -248,7 +407,7 @@
       <div class="footer-col">
         <h3>Kontakt</h3>
         <p>Inh. Salvatore Di Giorgio<br>Eichmühlstraße 4<br>83646 Bad Tölz</p>
-        <a href="tel:+4917622656846">Tel. 0176 22656846</a>
+        <span class="contact-phone">Tel. 0176 22656846</span>
         <a href="mailto:info@oberland-elektroanlagen.de">info@oberland-elektroanlagen.de</a>
       </div>
       <div class="footer-col">
@@ -297,7 +456,6 @@
           <div class="config-progress"><span id="config-progress-fill"></span></div>
         </div>
         <div class="config-top__actions">
-          <a class="config-phone" href="tel:+4917622656846"><span data-icon="phone"></span> Direkt anrufen</a>
           <button class="config-close" type="button" data-close-configurator aria-label="Konfigurator schließen"><span data-icon="close"></span></button>
         </div>
       </header>
@@ -350,7 +508,7 @@
     </div>
   </section>
 
-  <script src="assets/js/config.js?v=4"></script>
-  <script src="assets/js/app.js?v=4"></script>
+  <script src="assets/js/config.js?v=6"></script>
+  <script src="assets/js/app.js?v=6"></script>
 </body>
 </html>
