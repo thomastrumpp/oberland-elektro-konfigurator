@@ -62,6 +62,7 @@
     thermometer: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 9v7"/>',
     snowflake: '<path d="M12 2v20M4.2 6.5l15.6 11M4.2 17.5l15.6-11M9 4l3 3 3-3M9 20l3-3 3 3M4.8 10 8 11l1-3.2M16 16l3.2 1-1 3.2M4.8 14 8 13l1 3.2M16 8l3.2-1-1-3.2"/>',
     air: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
     file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
     trash: '<path d="M3 6h18M8 6V4h8v2M19 6l-1 16H6L5 6M10 11v6M14 11v6"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
@@ -162,7 +163,7 @@
       }
 
       return `
-        <article class="service-card" data-service-card="${escapeAttr(service.id)}">
+        <article class="service-card${service.wide ? ' service-card--wide' : ''}" data-service-card="${escapeAttr(service.id)}">
           ${visual}
           <div class="service-body">
             <div class="service-body__top">
@@ -291,7 +292,7 @@
 
   function renderPicker() {
     dom.stage.innerHTML = `
-      <p class="step-kicker">Vier Einstiegskonfiguratoren</p>
+      <p class="step-kicker">${config.services.length} Einstiegskonfiguratoren</p>
       <h2 class="step-title" tabindex="-1">Wo drückt <span>der Schuh?</span></h2>
       <p class="step-lead">Wähle dein Thema. Jeder Konfigurator stellt nur die Fragen, die wirklich relevant sind – und zeigt dir live einen realistischen Preisrahmen.</p>
       <div class="picker-grid">
@@ -306,7 +307,7 @@
       <div class="step-hint">${icon('shield')}<span><strong>Kein Verkaufsdruck:</strong> Die Schätzung ist eine Orientierung. Verbindlich wird es erst nach einem persönlichen Austausch.</span></div>`;
   }
 
-  function openService(serviceId) {
+  function openService(serviceId, presetServiceId) {
     const service = servicesById.get(serviceId);
     if (!service) return;
 
@@ -314,9 +315,14 @@
     clearUploadUrls();
     activeService = service;
     answers = {};
+    if (presetServiceId) answers.service = presetServiceId;
     returnToReview = false;
     const firstStep = service.steps[0];
+    const presetStep = presetServiceId && firstStep && firstStep.id === 'service'
+      ? getVisibleSteps().find((step) => step.id !== 'service')
+      : null;
     currentStepId = firstStep ? firstStep.id : null;
+    if (presetStep) currentStepId = presetStep.id;
     dom.body.hidden = false;
     dom.success.hidden = true;
     dom.eyebrow.textContent = `${service.number} · ${service.cardTitle}`;
@@ -391,8 +397,12 @@
 
   function renderChoice(step) {
     const selected = answers[step.id];
-    const threeClass = step.options.length === 3 ? ' choice-grid--three' : '';
-    return `<div class="choice-grid${threeClass}">${step.options.map((item) => {
+    const layoutClass = step.options.length === 3
+      ? ' choice-grid--three'
+      : step.options.length >= 6
+        ? ' choice-grid--many'
+        : '';
+    return `<div class="choice-grid${layoutClass}">${step.options.map((item) => {
       const isSelected = selected === item.value;
       return `
         <button class="choice-card${isSelected ? ' is-selected' : ''}${item.meta ? ' has-meta' : ''}" type="button"
@@ -1151,7 +1161,10 @@
     const serviceTrigger = target.closest('[data-open-service]');
     if (serviceTrigger) {
       event.preventDefault();
-      openService(serviceTrigger.getAttribute('data-open-service'));
+      openService(
+        serviceTrigger.getAttribute('data-open-service'),
+        serviceTrigger.getAttribute('data-preset-service')
+      );
       return;
     }
 
@@ -1177,6 +1190,100 @@
       });
       mainNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMobileMenu));
     }
+  }
+
+  let pinnedNavHash = '';
+  let pinnedNavReached = false;
+
+  function setupNavHighlighting() {
+    if (!mainNav) return;
+
+    const links = Array.from(mainNav.querySelectorAll('a[href^="#"]'));
+    if (!links.length) return;
+    const linkByHash = new Map(links.map((link) => [link.getAttribute('href'), link]));
+
+    const setActive = (activeLink) => {
+      links.forEach((link) => {
+        const active = link === activeLink;
+        link.classList.toggle('is-active', active);
+        if (active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    const isSectionVisible = (hash) => {
+      const target = document.querySelector(hash);
+      if (!target) return false;
+      const section = target.closest('section, footer') || target;
+      const rect = section.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight;
+    };
+
+    const update = () => {
+      if (pinnedNavHash) {
+        const pinnedLink = linkByHash.get(pinnedNavHash);
+        if (pinnedLink) {
+          if (!pinnedNavReached) {
+            const target = document.querySelector(pinnedNavHash);
+            const section = target && (target.closest('section, footer') || target);
+            if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.65) {
+              pinnedNavReached = true;
+            }
+            setActive(pinnedLink);
+            return;
+          }
+          if (isSectionVisible(pinnedNavHash)) {
+            setActive(pinnedLink);
+            return;
+          }
+        }
+        pinnedNavHash = '';
+        pinnedNavReached = false;
+      }
+
+      const threshold = (header ? header.getBoundingClientRect().bottom : 0) + 58;
+      let activeLink = null;
+      let activeTop = -Infinity;
+
+      links.forEach((link) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        const top = target.getBoundingClientRect().top;
+        if (top <= threshold && top >= activeTop) {
+          activeLink = link;
+          activeTop = top;
+        }
+      });
+
+      setActive(activeLink || linkByHash.get('#konfigurator') || links[0]);
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute('href');
+      if (!linkByHash.has(hash)) return;
+      pinnedNavHash = hash;
+      pinnedNavReached = false;
+      setActive(linkByHash.get(hash));
+    });
+
+    let ticking = false;
+    const requestUpdate = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        update();
+      });
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    window.addEventListener('hashchange', requestUpdate);
+    update();
   }
 
   function setupScrollEffects() {
@@ -1213,6 +1320,7 @@
     renderServiceOverview();
     renderHeroServiceList();
     setupMenu();
+    setupNavHighlighting();
     setupScrollEffects();
 
     dom.back.addEventListener('click', goBack);

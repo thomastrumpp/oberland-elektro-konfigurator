@@ -1,6 +1,6 @@
 # Oberland Elektroanlagen – Website & Konfigurator (Entwurf)
 
-Statischer Entwurf im Look der bestehenden Website von Oberland Elektroanlagen. Die Startseite verschmilzt die offizielle Website-Struktur mit dem Konfigurator: Header, Leistungswelt, Typografie und Kontaktbereich bleiben im Oberland-Look, alle Navigationselemente bleiben auf der Seite. Es gibt keine ausgehenden Links zur offiziellen Website. Der eigenständige, stärker zugespitzte Entwurf bleibt als Konzeptseite erhalten. Enthalten sind vier Einstiegskonfiguratoren mit Live-Kostenschätzung.
+Statischer Entwurf im Look der bestehenden Website von Oberland Elektroanlagen. Die Startseite verschmilzt die offizielle Website-Struktur mit dem Konfigurator: Header, Leistungswelt, Typografie und Kontaktbereich bleiben im Oberland-Look, alle Navigationselemente bleiben auf der Seite. Es gibt keine ausgehenden Links zur offiziellen Website. Der eigenständige, stärker zugespitzte Entwurf bleibt als Konzeptseite erhalten. Enthalten sind fünf Einstiegskonfiguratoren mit Live-Kostenschätzung – inklusive des kompletten Serviceportfolios (Netzwerk, Hausgeräte, Beleuchtung, SAT, Lüftung, Alarm, Telefon, DGUV/VDE und CAD).
 
 Die vollständige Leistungswelt der Originalseite ist mit allen sechs Bereichen abgebildet:
 

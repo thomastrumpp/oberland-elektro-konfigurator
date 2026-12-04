@@ -11,8 +11,8 @@
   <link rel="preload" href="assets/fonts/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-400.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/fonts/poppins-regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
-  <link rel="stylesheet" href="assets/css/integration.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/integration.css?v=7">
 </head>
 <body class="integration-page">
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
@@ -56,7 +56,7 @@
           <span class="integration-badge"><span class="status-dot"></span> Neu · Online-Projektplaner</span>
           <p class="eyebrow"><span class="status-dot"></span> Elektrotechnik · Planung · Ausführung</p>
           <h1 id="hero-title">Dein Projekt.<br><span>Dein Plan.</span><br>Dein Preis.</h1>
-          <p class="hero__lead">Der neue Online-Projektplaner von Oberland Elektroanlagen: Vier smarte Konfiguratoren für Reparatur, Elektroinstallation, Photovoltaik und Klima – mit erster Kostenspanne in wenigen Minuten.</p>
+          <p class="hero__lead">Der neue Online-Projektplaner von Oberland Elektroanlagen: Fünf smarte Konfiguratoren für Reparatur, Elektroinstallation, Photovoltaik, Klima und das komplette Serviceportfolio – mit erster Kostenspanne in wenigen Minuten.</p>
           <div class="hero__actions">
             <a class="button button--red button--big" href="#konfigurator" data-open-picker>
               Jetzt konfigurieren
@@ -65,7 +65,7 @@
             <a class="hero__text-link" href="#ablauf">So funktioniert's <span data-icon="chevron-down"></span></a>
           </div>
           <div class="hero__stats" aria-label="Vorteile">
-            <div><strong>4</strong><span>Projekttypen</span></div>
+            <div><strong>5</strong><span>Projekttypen</span></div>
             <div><strong>≈ 2 Min.</strong><span>bis zur Orientierung</span></div>
             <div><strong>100 %</strong><span>persönlich geprüft</span></div>
           </div>
@@ -152,11 +152,13 @@
               <span data-icon="wrench"></span>
               <h4>Kundendienst</h4>
               <p>Fehlersuche, Reparatur und Änderungen an Ihrer Elektroinstallation – persönlich im Landkreis Bad Tölz-Wolfratshausen.</p>
+              <a class="service-chapter__card-link" href="#konfigurator" data-open-service="reparatur">Reparatur konfigurieren <span data-icon="arrow"></span></a>
             </div>
             <div class="service-chapter__card">
               <span data-icon="network"></span>
               <h4>EDV-Verkabelung</h4>
               <p>Strukturierte Netzwerke mit Cat6/Cat7, sauber dokumentiert und passend zu Ihrer IT-Infrastruktur.</p>
+              <a class="service-chapter__card-link" href="#konfigurator" data-open-service="service-technik" data-preset-service="netzwerk">Netzwerk konfigurieren <span data-icon="arrow"></span></a>
             </div>
           </div>
         </div>
@@ -175,7 +177,7 @@
             <div class="service-brands" aria-label="Mögliche Hersteller">
               <span>Siemens</span><span>AEG</span><span>Bosch</span><span>u. v. m.</span>
             </div>
-            <a class="service-chapter__cta service-chapter__cta--dark" href="#konfigurator" data-open-picker>Projekt besprechen <span data-icon="arrow"></span></a>
+            <a class="service-chapter__cta service-chapter__cta--dark" href="#konfigurator" data-open-service="service-technik" data-preset-service="hausgeraete">Hausgeräte konfigurieren <span data-icon="arrow"></span></a>
           </div>
         </div>
       </article>
@@ -192,16 +194,19 @@
               <span class="service-trio__icon" data-icon="shield"></span>
               <h4>VDE-Prüfungen</h4>
               <p>Elektrische Anlagen und Geräte nach den aktuell gültigen Vorgaben prüfen und dokumentieren.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="pruefung">Prüfung konfigurieren <span data-icon="arrow"></span></a>
             </div>
             <div class="service-trio__item">
               <span class="service-trio__icon" data-icon="tools"></span>
               <h4>Kundendienst</h4>
               <p>Vollumfänglicher Service für Ihre Elektrogeräte und Anlagen – schnell, kompetent und persönlich.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="reparatur">Reparatur konfigurieren <span data-icon="arrow"></span></a>
             </div>
             <div class="service-trio__item">
               <span class="service-trio__icon" data-icon="bolt"></span>
               <h4>Elektroinstallation</h4>
               <p>Neubau und Renovierung: Leitungen, Verteiler und Zählerplätze fachgerecht auf den neuesten Stand bringen.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="installation">Installation konfigurieren <span data-icon="arrow"></span></a>
             </div>
           </div>
           <a class="service-chapter__cta" href="#konfigurator" data-open-service="installation">Installation konfigurieren <span data-icon="arrow"></span></a>
@@ -220,19 +225,22 @@
               <span class="service-trio__icon" data-icon="network"></span>
               <h4>EDV-Verkabelung</h4>
               <p>Netzwerkdosen, Kabel und Geräte nach einem durchgängigen Standard – von Cat6 bis Cat7.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="netzwerk">Netzwerk konfigurieren <span data-icon="arrow"></span></a>
             </div>
             <div class="service-trio__item">
               <span class="service-trio__icon" data-icon="compass"></span>
               <h4>CAD-Planung</h4>
               <p>Planung und Ausschreibungen mit klarer Dokumentation für Bauherr, Architektur und Ausführung.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="cad">Planung konfigurieren <span data-icon="arrow"></span></a>
             </div>
             <div class="service-trio__item">
               <span class="service-trio__icon" data-icon="bulb"></span>
               <h4>Beleuchtungsanlagen</h4>
               <p>Stromsparende und effiziente Lichtlösungen – inklusive Umstieg auf LED und Smart-Home-Anwendungen.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="beleuchtung">Beleuchtung konfigurieren <span data-icon="arrow"></span></a>
             </div>
           </div>
-          <a class="service-chapter__cta" href="#konfigurator" data-open-service="installation">Beleuchtung &amp; Technik planen <span data-icon="arrow"></span></a>
+          <a class="service-chapter__cta" href="#konfigurator" data-open-service="service-technik">Weitere Technik konfigurieren <span data-icon="arrow"></span></a>
         </div>
       </article>
 
@@ -248,19 +256,22 @@
               <span class="service-trio__icon" data-icon="check"></span>
               <h4>DGUV V3</h4>
               <p>Prüfung Ihrer Elektrogeräte nach den aktuell gültigen Gesetzesvorgaben – schnell und zuverlässig.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="pruefung">Prüfung konfigurieren <span data-icon="arrow"></span></a>
             </div>
             <div class="service-trio__item">
               <span class="service-trio__icon" data-icon="air"></span>
               <h4>SAT-Anlagen &amp; Antennen</h4>
               <p>Installation Ihrer SAT- oder Kabelanlage inklusive Einrichtung der Fernseher.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="antenne">SAT konfigurieren <span data-icon="arrow"></span></a>
             </div>
             <div class="service-trio__item">
               <span class="service-trio__icon" data-icon="kitchen"></span>
               <h4>Haushaltsgeräte</h4>
               <p>Verkauf, Montage und Instandhaltung – vom einzelnen Gerät bis zur kompletten Küche.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="hausgeraete">Gerät konfigurieren <span data-icon="arrow"></span></a>
             </div>
           </div>
-          <a class="service-chapter__cta service-chapter__cta--dark" href="#konfigurator" data-open-service="reparatur">Prüfung oder Reparatur starten <span data-icon="arrow"></span></a>
+          <a class="service-chapter__cta service-chapter__cta--dark" href="#konfigurator" data-open-service="service-technik" data-preset-service="pruefung">Prüfung konfigurieren <span data-icon="arrow"></span></a>
         </div>
       </article>
 
@@ -276,19 +287,22 @@
               <span class="service-trio__icon" data-icon="air"></span>
               <h4>Lüftungsanlagen</h4>
               <p>Dezentrale Lüftung für energieoptimierte Häuser – zuverlässig installiert und vollumfänglich betreut.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="lueftung">Lüftung konfigurieren <span data-icon="arrow"></span></a>
             </div>
             <div class="service-trio__item">
               <span class="service-trio__icon" data-icon="shield"></span>
               <h4>Alarmanlagen</h4>
               <p>Sicherheitstechnik, die zu Gebäude und Nutzung passt – geplant, installiert und erklärt.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="alarm">Alarm konfigurieren <span data-icon="arrow"></span></a>
             </div>
             <div class="service-trio__item">
               <span class="service-trio__icon" data-icon="phone"></span>
               <h4>Telefonanlagen</h4>
               <p>Planung und Ausschreibung moderner Telefonie für Wohnen, Büro und Gewerbe.</p>
+              <a class="service-trio__link" href="#konfigurator" data-open-service="service-technik" data-preset-service="telefon">Telefonie konfigurieren <span data-icon="arrow"></span></a>
             </div>
           </div>
-          <a class="service-chapter__cta" href="#konfigurator" data-open-picker>Projekt konfigurieren <span data-icon="arrow"></span></a>
+          <a class="service-chapter__cta" href="#konfigurator" data-open-service="service-technik" data-preset-service="lueftung">Lüftung konfigurieren <span data-icon="arrow"></span></a>
         </div>
       </article>
 
@@ -508,7 +522,7 @@
     </div>
   </section>
 
-  <script src="assets/js/config.js?v=6"></script>
-  <script src="assets/js/app.js?v=6"></script>
+  <script src="assets/js/config.js?v=7"></script>
+  <script src="assets/js/app.js?v=7"></script>
 </body>
 </html>

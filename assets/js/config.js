@@ -320,6 +320,190 @@
     ]
   };
 
+  const SERVICE_CHOICE_STEP = {
+    id: 'service',
+    type: 'choice',
+    group: 'Leistung',
+    kicker: 'Leistungsbereich',
+    title: 'Was dürfen wir <span>für dich tun?</span>',
+    lead: 'Wähle die passende Leistung aus Salvatores Portfolio. Danach fragt der Konfigurator nur das, was für dein Projekt wirklich wichtig ist.',
+    required: true,
+    options: [
+      option('netzwerk', 'EDV & Netzwerk', 'Cat6/Cat7-Verkabelung, WLAN, Netzwerkschrank oder Störung', 'network', '95–165 €/Anschluss'),
+      option('hausgeraete', 'Haushaltsgeräte', 'Verkauf, Montage, Reparatur oder Entsorgung', 'kitchen', 'ab 35 €'),
+      option('beleuchtung', 'Beleuchtung & LED', 'Neuplanung, Austausch, Smart Light oder Außenlicht', 'bulb', '55–280 €/Punkt'),
+      option('antenne', 'SAT & Antenne', 'SAT-Anlage, Kabelanschluss, TV-Einrichtung oder Störung', 'spark', 'ab 95 €'),
+      option('lueftung', 'Lüftungsanlage', 'Dezentrale oder zentrale Lüftung sowie Wartung', 'air', 'ab 150 €'),
+      option('alarm', 'Alarmanlage', 'Neuinstallation, Erweiterung oder Wartung', 'shield', 'ab 120 €'),
+      option('telefon', 'Telefonanlage', 'Neue Anlage, Erweiterung oder Störungsbehebung', 'phone', 'ab 120 €'),
+      option('pruefung', 'DGUV / VDE-Prüfung', 'Geräteprüfung, Anlagenprüfung oder beides', 'check', 'ab 90 €'),
+      option('cad', 'CAD & Ausschreibung', 'Elektroplanung, Bestandsaufnahme oder Leistungsverzeichnis', 'compass', 'ab 350 €')
+    ]
+  };
+
+  const SERVICE_BUILDING_STEP = {
+    id: 'serviceBuilding',
+    type: 'choice',
+    group: 'Projekt',
+    kicker: 'Einsatzort',
+    title: 'Wo ist der <span>Einsatz?</span>',
+    lead: 'Wohnung, Haus oder Gewerbe – so können wir Anfahrt, Zugang und Montage besser einschätzen.',
+    required: true,
+    options: [
+      option('wohnung', 'Wohnung', 'Eigentum oder Mietwohnung', 'apartment'),
+      option('einfamilienhaus', 'Haus', 'Einfamilien-, Reihen- oder Doppelhaus', 'house'),
+      option('gewerbe', 'Gewerbe / Büro', 'Praxis, Büro, Laden oder Betrieb', 'building')
+    ]
+  };
+
+  const SERVICE_TIMELINE_STEP = {
+    id: 'serviceTimeline',
+    type: 'choice',
+    group: 'Projekt',
+    kicker: 'Zeitplan',
+    title: 'Wann soll es <span>losgehen?</span>',
+    lead: 'Damit wir den Aufwand und den nächsten Termin passend einplanen können.',
+    options: [
+      option('sofort', 'So bald wie möglich', 'In den nächsten Tagen oder Wochen', 'clock'),
+      option('quartal', 'In 1–3 Monaten', 'Planung läuft bereits', 'calendar'),
+      option('spaeter', 'Später in diesem Jahr', 'Noch in der Vorplanung', 'compass')
+    ]
+  };
+
+  const SERVICE_PHOTO_STEP = {
+    id: 'servicePhotos',
+    type: 'upload',
+    group: 'Unterlagen',
+    kicker: 'Bilder & Unterlagen',
+    title: 'Zeig uns, <span>worum es geht.</span>',
+    lead: 'Fotos vom Raum, Gerät, Verteiler oder der betroffenen Stelle helfen bei der ersten Einschätzung. Alles optional.',
+    optional: true,
+    accept: 'image/*,.pdf,.dwg',
+    maxFiles: 8,
+    noteLabel: 'Was sollen wir noch wissen?',
+    notePlaceholder: 'z. B. Gerätetyp, gewünschter Standort oder bereits vorhandene Technik.'
+  };
+
+  const servicePricing = (state) => {
+    const lines = [];
+
+    if (state.service === 'netzwerk') {
+      const ports = Math.max(1, num(state.networkPorts));
+      if (state.networkScope === 'neu') {
+        addLine(lines, 'Netzwerkverkabelung', `${ports} Anschlusspunkte · Cat6/Cat7 inkl. Grundmontage`, ports * 95, ports * 165);
+      } else if (state.networkScope === 'erweiterung') {
+        addLine(lines, 'Netzwerk erweitern', `${ports} zusätzliche Anschlusspunkte`, ports * 85, ports * 150);
+      } else if (state.networkScope === 'wlan') {
+        addLine(lines, 'WLAN & Netzwerkoptimierung', 'Messung, Access Points und saubere Einrichtung', 180, 450);
+      } else if (state.networkScope === 'stoerung') {
+        addLine(lines, 'Netzwerkstörung', 'Messung, Fehlersuche und Instandsetzung', 95, 260);
+      } else if (state.networkScope === 'schrank') {
+        addLine(lines, 'Netzwerkschrank', 'Montage, Patchfeld, Dokumentation und Beschriftung', 650, 1800);
+      }
+    }
+
+    if (state.service === 'hausgeraete') {
+      const devices = Math.max(1, num(state.hausgeraeteCount));
+      if (state.hausgeraeteScope === 'verkauf') {
+        addLine(lines, 'Verkauf & Montage', `${devices} Geräte · Montage und Anschluss, Gerätepreis separat`, devices * 120, devices * 260);
+      } else if (state.hausgeraeteScope === 'montage') {
+        addLine(lines, 'Gerätemontage', `${devices} vorhandene Geräte · Anschluss und Inbetriebnahme`, devices * 90, devices * 180);
+      } else if (state.hausgeraeteScope === 'reparatur') {
+        addLine(lines, 'Gerätereparatur', `${devices} Geräte · Prüfung, Reparatur und Funktionstest`, devices * 110, devices * 280);
+      } else if (state.hausgeraeteScope === 'entsorgung') {
+        addLine(lines, 'Altgeräte-Entsorgung', `${devices} Geräte · Abtransport und fachgerechte Entsorgung`, devices * 35, devices * 75);
+      }
+    }
+
+    if (state.service === 'beleuchtung') {
+      const points = Math.max(1, num(state.beleuchtungCount));
+      if (state.beleuchtungScope === 'neu') {
+        addLine(lines, 'Neue Beleuchtung', `${points} Lichtpunkte · Montage, Anschluss und Einstellung`, points * 95, points * 180);
+      } else if (state.beleuchtungScope === 'austausch') {
+        addLine(lines, 'Leuchten austauschen', `${points} Lichtpunkte · Demontage und Neuanschluss`, points * 55, points * 110);
+      } else if (state.beleuchtungScope === 'smart') {
+        addLine(lines, 'Smart Lighting', `${points} Lichtpunkte · smarte Steuerung, Szenen und Einrichtung`, points * 145, points * 280);
+      } else if (state.beleuchtungScope === 'aussen') {
+        addLine(lines, 'Außenbeleuchtung', `${points} Lichtpunkte · wetterfeste Montage und Anschluss`, points * 110, points * 220);
+      }
+    }
+
+    if (state.service === 'antenne') {
+      const connections = Math.max(1, num(state.antenneCount));
+      if (state.antenneScope === 'sat') {
+        addLine(lines, 'SAT-Anlage', `${connections} TV-Anschlüsse · Montage, Ausrichtung und Einrichtung`, 380 + (connections - 1) * 70, 780 + (connections - 1) * 140);
+      } else if (state.antenneScope === 'kabel') {
+        addLine(lines, 'Kabel- & Antennenanschluss', 'Prüfung, Verteiler und Einrichtung der Geräte', 180, 420);
+      } else if (state.antenneScope === 'tv') {
+        addLine(lines, 'TV einrichten', `${connections} Geräte · Anschluss, Senderliste und Einweisung`, connections * 80, connections * 160);
+      } else if (state.antenneScope === 'stoerung') {
+        addLine(lines, 'Antennenstörung', 'Signalprüfung, Fehlersuche und Instandsetzung', 95, 260);
+      }
+    }
+
+    if (state.service === 'lueftung') {
+      const units = Math.max(1, num(state.lueftungCount));
+      if (state.lueftungScope === 'dezentral') {
+        addLine(lines, 'Dezentrale Lüftung', `${units} Geräte · Montage, Anschluss und Inbetriebnahme`, units * 650, units * 1200);
+      } else if (state.lueftungScope === 'zentral') {
+        addLine(lines, 'Zentrale Lüftungsanlage', 'Planung, Montage und Inbetriebnahme', 4500, 9000);
+      } else if (state.lueftungScope === 'wartung') {
+        addLine(lines, 'Lüftungswartung', `${units} Anlagen · Filter, Prüfung und Einstellung`, units * 150, units * 350);
+      }
+    }
+
+    if (state.service === 'alarm') {
+      const zones = Math.max(1, num(state.alarmZones));
+      if (state.alarmScope === 'neu') {
+        addLine(lines, 'Alarmanlage', `${zones} Meldebereiche · Zentrale, Melder und Grundmontage`, 900 + zones * 90, 1900 + zones * 180);
+      } else if (state.alarmScope === 'erweiterung') {
+        addLine(lines, 'Alarmanlage erweitern', `${zones} zusätzliche Meldebereiche`, 350 + zones * 90, 850 + zones * 180);
+      } else if (state.alarmScope === 'wartung') {
+        addLine(lines, 'Alarmwartung', 'Prüfung, Batteriewechsel und Funktionstest', 120, 260);
+      }
+    }
+
+    if (state.service === 'telefon') {
+      const extensions = Math.max(1, num(state.telefonExtensions));
+      if (state.telefonScope === 'neu') {
+        addLine(lines, 'Telefonanlage', `${extensions} Nebenstellen · Einrichtung und Inbetriebnahme`, 650 + extensions * 70, 1600 + extensions * 150);
+      } else if (state.telefonScope === 'erweiterung') {
+        addLine(lines, 'Telefonanlage erweitern', `${extensions} zusätzliche Nebenstellen`, 280 + extensions * 70, 750 + extensions * 150);
+      } else if (state.telefonScope === 'wartung') {
+        addLine(lines, 'Telefonservice', 'Prüfung, Konfiguration und Störungsbehebung', 120, 280);
+      }
+    }
+
+    if (state.service === 'pruefung') {
+      const devices = Math.max(1, num(state.pruefungCount));
+      if (state.pruefungScope === 'dguv') {
+        addLine(lines, 'DGUV-V3-Geräteprüfung', `${devices} Geräte · Prüfung und Dokumentation`, Math.max(90, devices * 12), Math.max(160, devices * 28));
+      } else if (state.pruefungScope === 'vde') {
+        addLine(lines, 'VDE-Anlagenprüfung', 'Sicht-, Mess- und Funktionsprüfung inkl. Protokoll', 180, 450);
+      } else if (state.pruefungScope === 'beides') {
+        addLine(lines, 'DGUV & VDE', `${devices} Geräte plus Anlagenprüfung inkl. Dokumentation`, Math.max(250, devices * 12 + 180), Math.max(450, devices * 28 + 450));
+      }
+    }
+
+    if (state.service === 'cad') {
+      const area = Math.max(0, num(state.cadArea));
+      if (state.cadScope === 'planung') {
+        addLine(lines, 'Elektroplanung', area > 0 ? `${area} m² · Planung und Dokumentation` : 'Planung und Dokumentation', Math.max(450, area * 3), Math.max(850, area * 7));
+      } else if (state.cadScope === 'ausschreibung') {
+        addLine(lines, 'Ausschreibung', 'Leistungsverzeichnis und Vergabeunterlagen', 650, 1600);
+      } else if (state.cadScope === 'bestand') {
+        addLine(lines, 'Bestandsaufnahme', area > 0 ? `${area} m² · Aufmaß und CAD-Dokumentation` : 'Aufmaß und CAD-Dokumentation', Math.max(350, area * 1.5), Math.max(650, area * 3.5));
+      }
+    }
+
+    return {
+      lines,
+      note: lines.length
+        ? 'Unverbindliche Orientierung inkl. 19 % MwSt. Material, Geräte und tatsächlicher Aufwand werden nach Besichtigung konkretisiert.'
+        : 'Wähle zuerst die Leistung und den gewünschten Umfang – danach erscheint die passende Preisspanne.'
+    };
+  };
+
   const services = [
     {
       id: 'reparatur',
@@ -942,6 +1126,330 @@
       ],
       pricing: klimaPricing,
       priceLine: 'Klimaanlage'
+    },
+    {
+      id: 'service-technik',
+      number: '05',
+      menuLabel: 'Service & Technik',
+      cardTitle: 'Service & Technik',
+      eyebrow: 'Netzwerk · Geräte · Sicherheit',
+      icon: 'tools',
+      visual: 'photo',
+      wide: true,
+      image: 'assets/img/original-messung.jpg',
+      imageAlt: 'Elektrotechniker von Oberland Elektroanlagen bei der Prüfung einer Anlage',
+      description: 'EDV-Verkabelung, Haushaltsgeräte, Beleuchtung, SAT, Lüftung, Alarm, Telefon, Prüfungen und CAD-Planung: Salvatores komplettes Leistungsportfolio – jetzt direkt konfigurierbar.',
+      tags: ['Netzwerk', 'Hausgeräte', 'Licht', 'Prüfung'],
+      priceFrom: 'ab 35 €',
+      priceLabel: 'Weitere Leistungen',
+      cta: 'Leistung konfigurieren',
+      steps: [
+        SERVICE_CHOICE_STEP,
+        {
+          id: 'networkScope',
+          type: 'choice',
+          group: 'Leistung',
+          kicker: 'EDV & Netzwerk',
+          title: 'Was ist am <span>Netzwerk?</span>',
+          lead: 'Ob neue Verkabelung, WLAN oder eine Störung: Wähle den passenden Anlass.',
+          when: (state) => state.service === 'netzwerk',
+          required: true,
+          options: [
+            option('neu', 'Neue Verkabelung', 'Cat6/Cat7 für Neubau, Sanierung oder Büro', 'network', '95–165 €/Anschluss'),
+            option('erweiterung', 'Netzwerk erweitern', 'Zusätzliche Dosen, Access Points oder Patchfeld', 'plug', '85–150 €/Anschluss'),
+            option('wlan', 'WLAN optimieren', 'Ausleuchtung, Access Points und Einrichtung', 'bolt', '180–450 €'),
+            option('stoerung', 'Störung beheben', 'Kein Internet, Ausfälle oder langsame Verbindung', 'search', '95–260 €'),
+            option('schrank', 'Netzwerkschrank', 'Montage, Patchfeld und saubere Dokumentation', 'box', '650–1.800 €')
+          ]
+        },
+        {
+          id: 'networkPorts',
+          type: 'number',
+          group: 'Umfang',
+          kicker: 'Netzwerkanschlüsse',
+          title: 'Wie viele <span>Anschlüsse?</span>',
+          lead: 'Zähle die gewünschten Netzwerkdosen oder Anschlusspunkte. Eine grobe Zahl reicht.',
+          when: (state) => state.service === 'netzwerk' && ['neu', 'erweiterung'].includes(state.networkScope),
+          required: true,
+          unit: 'Anschlüsse',
+          min: 1,
+          max: 80,
+          step: 1,
+          quickPicks: [2, 4, 6, 8, 12, 20],
+          placeholder: 'z. B. 6'
+        },
+        {
+          id: 'hausgeraeteScope',
+          type: 'choice',
+          group: 'Leistung',
+          kicker: 'Haushaltsgeräte',
+          title: 'Was soll mit dem <span>Gerät passieren?</span>',
+          lead: 'Wir übernehmen Verkauf, Montage, Reparatur und die Entsorgung des Altgeräts.',
+          when: (state) => state.service === 'hausgeraete',
+          required: true,
+          options: [
+            option('verkauf', 'Verkauf & Montage', 'Beratung, Gerät und fachgerechter Anschluss', 'kitchen', '120–260 €/Gerät'),
+            option('montage', 'Vorhandenes Gerät montieren', 'Anschluss und Inbetriebnahme', 'tools', '90–180 €/Gerät'),
+            option('reparatur', 'Gerät reparieren', 'Prüfung, Reparatur und Funktionstest', 'wrench', '110–280 €/Gerät'),
+            option('entsorgung', 'Altgerät entsorgen', 'Abtransport und fachgerechte Entsorgung', 'trash', '35–75 €/Gerät')
+          ]
+        },
+        {
+          id: 'hausgeraeteCount',
+          type: 'number',
+          group: 'Umfang',
+          kicker: 'Anzahl Geräte',
+          title: 'Wie viele <span>Geräte?</span>',
+          lead: 'Waschmaschine, Trockner, Spülmaschine, Kühlschrank, Herd oder ein anderes Haushaltsgerät.',
+          when: (state) => state.service === 'hausgeraete',
+          required: true,
+          unit: 'Geräte',
+          min: 1,
+          max: 12,
+          step: 1,
+          quickPicks: [1, 2, 3, 4, 6],
+          placeholder: 'z. B. 1'
+        },
+        {
+          id: 'beleuchtungScope',
+          type: 'choice',
+          group: 'Leistung',
+          kicker: 'Beleuchtung',
+          title: 'Was ist mit der <span>Beleuchtung?</span>',
+          lead: 'Von einzelnen Leuchten bis zur kompletten Lichtplanung inklusive Smart-Home-Anbindung.',
+          when: (state) => state.service === 'beleuchtung',
+          required: true,
+          options: [
+            option('neu', 'Neue Lichtplanung', 'Montage und Anschluss neuer Leuchten', 'bulb', '95–180 €/Punkt'),
+            option('austausch', 'Leuchten austauschen', 'Alte Leuchten demontieren, neue anschließen', 'refresh', '55–110 €/Punkt'),
+            option('smart', 'Smart Lighting', 'Steuerung, Szenen und App-Einrichtung', 'sliders', '145–280 €/Punkt'),
+            option('aussen', 'Außenbeleuchtung', 'Garten, Terrasse, Fassade oder Carport', 'sun', '110–220 €/Punkt')
+          ]
+        },
+        {
+          id: 'beleuchtungCount',
+          type: 'number',
+          group: 'Umfang',
+          kicker: 'Lichtpunkte',
+          title: 'Wie viele <span>Lichtpunkte?</span>',
+          lead: 'Zähle Leuchten, Strahler oder Lichtpunkte, die montiert oder angeschlossen werden sollen.',
+          when: (state) => state.service === 'beleuchtung',
+          required: true,
+          unit: 'Lichtpunkte',
+          min: 1,
+          max: 80,
+          step: 1,
+          quickPicks: [2, 4, 6, 8, 12, 20],
+          placeholder: 'z. B. 6'
+        },
+        {
+          id: 'antenneScope',
+          type: 'choice',
+          group: 'Leistung',
+          kicker: 'SAT & Antenne',
+          title: 'Was ist mit <span>SAT & TV?</span>',
+          lead: 'Wir installieren und prüfen SAT-, Kabel- und Antennenanlagen und richten die Fernseher ein.',
+          when: (state) => state.service === 'antenne',
+          required: true,
+          options: [
+            option('sat', 'SAT-Anlage installieren', 'Schüssel, Ausrichtung, Verteiler und Einrichtung', 'spark', '380–780 €'),
+            option('kabel', 'Kabel- / Antennenanschluss', 'Prüfung, Verteiler und Anschluss', 'plug', '180–420 €'),
+            option('tv', 'TV einrichten', 'Anschluss, Senderliste und Einweisung', 'bulb', '80–160 €/TV'),
+            option('stoerung', 'Störung beheben', 'Kein Signal, Bildstörung oder Ausfall', 'search', '95–260 €')
+          ]
+        },
+        {
+          id: 'antenneCount',
+          type: 'number',
+          group: 'Umfang',
+          kicker: 'TV-Anschlüsse',
+          title: 'Wie viele <span>Anschlüsse?</span>',
+          lead: 'Zähle Fernseher, Dose oder Anschlussstellen, die versorgt oder eingerichtet werden sollen.',
+          when: (state) => state.service === 'antenne',
+          required: true,
+          unit: 'Anschlüsse',
+          min: 1,
+          max: 20,
+          step: 1,
+          quickPicks: [1, 2, 3, 4, 6],
+          placeholder: 'z. B. 2'
+        },
+        {
+          id: 'lueftungScope',
+          type: 'choice',
+          group: 'Leistung',
+          kicker: 'Lüftung',
+          title: 'Welche <span>Lüftung?</span>',
+          lead: 'Dezentrale Geräte, eine zentrale Anlage oder die Wartung einer bestehenden Lüftung.',
+          when: (state) => state.service === 'lueftung',
+          required: true,
+          options: [
+            option('dezentral', 'Dezentrale Lüftung', 'Einzelgeräte für energieoptimierte Häuser', 'air', '650–1.200 €/Gerät'),
+            option('zentral', 'Zentrale Lüftung', 'Planung, Montage und Inbetriebnahme', 'building', '4.500–9.000 €'),
+            option('wartung', 'Wartung / Service', 'Filter, Prüfung und Einstellung', 'tools', '150–350 €/Anlage')
+          ]
+        },
+        {
+          id: 'lueftungCount',
+          type: 'number',
+          group: 'Umfang',
+          kicker: 'Lüftungsgeräte',
+          title: 'Wie viele <span>Geräte?</span>',
+          lead: 'Bei einer zentralen Anlage reicht die Zahl 1. Bei dezentraler Lüftung zählst du die einzelnen Geräte.',
+          when: (state) => state.service === 'lueftung',
+          required: true,
+          unit: 'Geräte / Anlagen',
+          min: 1,
+          max: 20,
+          step: 1,
+          quickPicks: [1, 2, 3, 4, 6],
+          placeholder: 'z. B. 3'
+        },
+        {
+          id: 'alarmScope',
+          type: 'choice',
+          group: 'Leistung',
+          kicker: 'Alarmanlage',
+          title: 'Was ist mit der <span>Alarmanlage?</span>',
+          lead: 'Neuinstallation, Erweiterung oder Wartung – abgestimmt auf Gebäude und Nutzung.',
+          when: (state) => state.service === 'alarm',
+          required: true,
+          options: [
+            option('neu', 'Neue Alarmanlage', 'Zentrale, Melder und Grundmontage', 'shield', 'ab 900 €'),
+            option('erweiterung', 'Anlage erweitern', 'Zusätzliche Melder oder Bereiche', 'plus', 'ab 350 €'),
+            option('wartung', 'Wartung / Service', 'Prüfung, Batterien und Funktionstest', 'tools', '120–260 €')
+          ]
+        },
+        {
+          id: 'alarmZones',
+          type: 'number',
+          group: 'Umfang',
+          kicker: 'Meldebereiche',
+          title: 'Wie viele <span>Meldebereiche?</span>',
+          lead: 'Ein Bereich kann zum Beispiel ein Raum, eine Etage oder der Außenbereich sein.',
+          when: (state) => state.service === 'alarm',
+          required: true,
+          unit: 'Bereiche',
+          min: 1,
+          max: 40,
+          step: 1,
+          quickPicks: [2, 4, 6, 8, 12],
+          placeholder: 'z. B. 4'
+        },
+        {
+          id: 'telefonScope',
+          type: 'choice',
+          group: 'Leistung',
+          kicker: 'Telefonanlage',
+          title: 'Was ist mit der <span>Telefonanlage?</span>',
+          lead: 'Planung und Einrichtung moderner Telefonie für Wohnen, Büro und Gewerbe.',
+          when: (state) => state.service === 'telefon',
+          required: true,
+          options: [
+            option('neu', 'Neue Telefonanlage', 'Einrichtung und Inbetriebnahme', 'phone', 'ab 650 €'),
+            option('erweiterung', 'Anlage erweitern', 'Zusätzliche Nebenstellen und Geräte', 'plus', 'ab 280 €'),
+            option('wartung', 'Service / Störung', 'Prüfung, Konfiguration und Fehlersuche', 'tools', '120–280 €')
+          ]
+        },
+        {
+          id: 'telefonExtensions',
+          type: 'number',
+          group: 'Umfang',
+          kicker: 'Nebenstellen',
+          title: 'Wie viele <span>Nebenstellen?</span>',
+          lead: 'Zähle Telefone oder Nebenstellen, die eingerichtet oder erweitert werden sollen.',
+          when: (state) => state.service === 'telefon',
+          required: true,
+          unit: 'Nebenstellen',
+          min: 1,
+          max: 60,
+          step: 1,
+          quickPicks: [2, 4, 6, 8, 12, 20],
+          placeholder: 'z. B. 4'
+        },
+        {
+          id: 'pruefungScope',
+          type: 'choice',
+          group: 'Leistung',
+          kicker: 'Prüfung',
+          title: 'Welche <span>Prüfung?</span>',
+          lead: 'Gesetzliche Geräteprüfung, VDE-Prüfung der Anlage oder beides – inklusive Dokumentation.',
+          when: (state) => state.service === 'pruefung',
+          required: true,
+          options: [
+            option('dguv', 'DGUV V3 Geräteprüfung', 'Elektrische Geräte prüfen und dokumentieren', 'check', 'ab 90 €'),
+            option('vde', 'VDE-Anlagenprüfung', 'Elektroanlage messen und prüfen', 'shield', '180–450 €'),
+            option('beides', 'Geräte & Anlage', 'Komplettpaket inklusive Protokoll', 'tools', 'ab 250 €')
+          ]
+        },
+        {
+          id: 'pruefungCount',
+          type: 'number',
+          group: 'Umfang',
+          kicker: 'Prüfumfang',
+          title: 'Wie viele <span>Geräte?</span>',
+          lead: 'Die Anzahl der Geräte hilft bei der Kalkulation der DGUV-Prüfung.',
+          when: (state) => state.service === 'pruefung' && ['dguv', 'beides'].includes(state.pruefungScope),
+          required: true,
+          unit: 'Geräte',
+          min: 1,
+          max: 500,
+          step: 1,
+          quickPicks: [10, 20, 30, 50, 80, 120],
+          placeholder: 'z. B. 25'
+        },
+        {
+          id: 'cadScope',
+          type: 'choice',
+          group: 'Leistung',
+          kicker: 'CAD & Planung',
+          title: 'Was brauchst du für die <span>Planung?</span>',
+          lead: 'Elektroplanung, Bestandsaufnahme oder eine belastbare Ausschreibung für dein Bauvorhaben.',
+          when: (state) => state.service === 'cad',
+          required: true,
+          options: [
+            option('planung', 'Elektroplanung', 'Planung und Dokumentation für Neubau oder Sanierung', 'compass', 'ab 450 €'),
+            option('ausschreibung', 'Ausschreibung', 'Leistungsverzeichnis und Vergabeunterlagen', 'file', '650–1.600 €'),
+            option('bestand', 'Bestandsaufnahme', 'Aufmaß und CAD-Dokumentation im Bestand', 'search', 'ab 350 €')
+          ]
+        },
+        {
+          id: 'cadArea',
+          type: 'number',
+          group: 'Umfang',
+          kicker: 'Planungsfläche',
+          title: 'Wie groß ist die <span>Fläche?</span>',
+          lead: 'Eine grobe Angabe genügt. Bei reiner Ausschreibung kannst du diesen Schritt überspringen.',
+          when: (state) => state.service === 'cad' && ['planung', 'bestand'].includes(state.cadScope),
+          unit: 'm²',
+          min: 10,
+          max: 5000,
+          step: 10,
+          quickPicks: [80, 120, 180, 250, 400, 800],
+          placeholder: 'z. B. 160'
+        },
+        SERVICE_BUILDING_STEP,
+        SERVICE_TIMELINE_STEP,
+        SERVICE_PHOTO_STEP,
+        {
+          id: 'contact',
+          type: 'contact',
+          group: 'Kontakt',
+          kicker: 'Kontaktdaten',
+          title: 'Lass uns <span>sprechen.</span>',
+          lead: 'Salvatore prüft deine Angaben und meldet sich persönlich mit den nächsten Schritten.',
+          required: true
+        },
+        {
+          id: 'review',
+          type: 'review',
+          kicker: 'Fertig',
+          title: 'Deine <span>Leistungsanfrage.</span>',
+          lead: 'Prüfe Leistung, Umfang und Preisrahmen. Jeder Punkt lässt sich noch ändern.'
+        }
+      ],
+      pricing: servicePricing,
+      priceLine: 'Service & Technik'
     }
   ];
 

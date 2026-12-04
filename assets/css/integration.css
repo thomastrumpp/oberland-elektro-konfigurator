@@ -332,6 +332,28 @@
 .service-chapter__card svg { width: 23px; height: 23px; }
 .service-chapter__card h4 { font-family: var(--official-font); font-size: 15px; font-weight: 700; }
 .service-chapter__card p { margin-top: 9px; color: rgba(255,255,255,.65); font-size: 11px; line-height: 1.75; }
+.service-chapter__card-link,
+.service-trio__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: #fff;
+  font-family: var(--official-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  transition: gap .2s ease, color .2s ease;
+}
+.service-chapter__card-link svg,
+.service-trio__link svg { width: 15px; height: 15px; }
+.service-chapter__card-link:hover,
+.service-trio__link:hover { gap: 13px; color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.service-chapter--red .service-chapter__card-link:hover,
+.service-chapter--red .service-trio__link:hover { color: #08080a; }
+.service-chapter--light .service-trio__link { color: #111; }
+.service-chapter--light .service-trio__link:hover { color: var(--red); }
 
 .service-chapter--split { color: #171719; background: #fff; }
 .service-chapter__split { display: grid; grid-template-columns: 1.05fr .95fr; min-height: 640px; }
@@ -418,6 +440,8 @@
 .service-trio__item p { margin-top: 10px; color: rgba(255,255,255,.65); font-size: 11px; line-height: 1.75; }
 .service-chapter--light .service-trio__item p { color: #666661; }
 .service-chapter--red .service-trio__item p { color: rgba(255,255,255,.72); }
+.service-chapter__card-link:focus-visible,
+.service-trio__link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
 .service-locale {
   padding: 118px 0;
