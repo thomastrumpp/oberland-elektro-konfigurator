@@ -140,6 +140,7 @@
     dom.successSummary = document.getElementById('success-summary');
     dom.successRestart = document.getElementById('success-restart');
     dom.successEmail = document.getElementById('success-email');
+    dom.successGmail = document.getElementById('success-gmail');
     dom.successCopy = document.getElementById('success-copy');
     dom.successStatus = document.getElementById('success-status');
     dom.successHint = document.getElementById('success-hint');
@@ -496,7 +497,7 @@
         <div class="field"><label for="contact-phone">Telefon <span>*</span></label><input class="input" id="contact-phone" type="tel" inputmode="tel" autocomplete="tel" data-contact-field="phone" value="${escapeAttr(contact.phone || '')}" placeholder="08041 …"></div>
         <div class="field"><label for="contact-email">E-Mail <span>*</span></label><input class="input" id="contact-email" type="email" inputmode="email" autocomplete="email" data-contact-field="email" value="${escapeAttr(contact.email || '')}" placeholder="du@beispiel.de"></div>
         <div class="field"><label for="contact-zip">PLZ / Ort</label><input class="input" id="contact-zip" autocomplete="postal-code" data-contact-field="zip" value="${escapeAttr(contact.zip || '')}" placeholder="83646 Bad Tölz"></div>
-        <div class="field field--full checkbox-row"><input type="checkbox" id="contact-consent" data-contact-consent ${contact.consent ? 'checked' : ''}><label for="contact-consent">Ich bin mit der Kontaktaufnahme zu meiner Anfrage einverstanden. Meine Angaben werden zur Bearbeitung gebündelt per E-Mail an Oberland Elektroanlagen übermittelt.</label></div>
+        <div class="field field--full checkbox-row"><input type="checkbox" id="contact-consent" data-contact-consent ${contact.consent ? 'checked' : ''}><label for="contact-consent">Ich bin mit der Kontaktaufnahme zu meiner Anfrage einverstanden. Meine Angaben werden zur Bearbeitung als E-Mail an Oberland Elektroanlagen vorbereitet.</label></div>
       </div>`;
   }
 
@@ -579,7 +580,7 @@
       <div class="step-body">
         ${blocks || '<div class="review-empty">Noch keine Angaben vorhanden.</div>'}
         <div class="review-price"><span>Unverbindliche Orientierung · inkl. 19 % MwSt.</span><strong>${quote.lines.length ? formatRange(quote.min, quote.max) : '—'}</strong></div>
-        <p class="review-disclaimer">${icon('info')}<span>Beim Abschluss werden deine Angaben zusammengefasst, im Browser gespeichert und per E-Mail an Thomas.Trumpp@gmail.com übermittelt. Fotos werden in der Online-Version als Anhang mitgesendet.</span></p>
+        <p class="review-disclaimer">${icon('info')}<span>Beim Abschluss werden deine Angaben zusammengefasst und als E-Mail an Thomas.Trumpp@gmail.com vorbereitet. Fotos bitte im E-Mail-Programm manuell anhängen.</span></p>
       </div>
       <div class="step-error" id="step-error" role="alert"></div>`;
   }
@@ -950,13 +951,14 @@
     }
   }
 
-  function buildInquiryText(service, contact, quote) {
+  function buildInquiryText(service, contact, quote, reference) {
     const lines = [];
     lines.push(`Projekt: ${service.cardTitle}`);
+    lines.push(`Referenz: ${reference}`);
     lines.push(`Preisrahmen: ${quote.lines.length ? formatRange(quote.min, quote.max) : 'noch offen'}`);
     lines.push('');
     const groups = new Map();
-    service.steps.filter((step) => !step.when || step.when(answers)).forEach((step) => {
+    service.steps.filter((step) => step.type !== 'contact' && (!step.when || step.when(answers))).forEach((step) => {
       const rows = answerRows(step);
       if (!rows.length) return;
       const group = step.group || 'Projekt';
@@ -974,7 +976,7 @@
     lines.push(`- E-Mail: ${contact.email || ''}`);
     if (contact.zip) lines.push(`- PLZ / Ort: ${contact.zip}`);
     lines.push('');
-    lines.push('Hinweis: Diese Anfrage wurde über den Oberland-Konfigurator zusammengestellt. Testversand an Thomas.Trumpp@gmail.com. Bitte Angaben vor dem Versand prüfen.');
+    lines.push('Hinweis: Diese Anfrage wurde über den Oberland-Konfigurator zusammengestellt. Bitte Angaben vor dem Versand prüfen und Fotos bei Bedarf manuell anhängen.');
     return lines.join('\n');
   }
 
@@ -995,97 +997,11 @@
     return clean;
   }
 
-  function collectInquiryFiles() {
-    const files = [];
-    Object.values(answers).forEach((value) => {
-      if (!value || !Array.isArray(value.files)) return;
-      value.files.forEach((file) => {
-        if (file && file.original) files.push(file.original);
-      });
-    });
-    return files;
+  function buildGmailComposeUrl(subject, text) {
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(INQUIRY_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   }
 
-  function buildInquiryFields(contact, quote, reference, inquiryText) {
-    const subject = `Projektanfrage ${activeService.cardTitle} · ${reference}`;
-    const fields = [
-      ['_subject', subject],
-      ['_template', 'table'],
-      ['_captcha', 'false'],
-      ['_replyto', contact.email || ''],
-      ['Anfrage', inquiryText],
-      ['Referenz', reference],
-      ['Leistung', activeService.cardTitle],
-      ['Preisrahmen', quote.lines.length ? formatRange(quote.min, quote.max) : 'Noch offen'],
-      ['Name', contact.name || ''],
-      ['Telefon', contact.phone || ''],
-      ['E-Mail', contact.email || ''],
-      ['PLZ / Ort', contact.zip || ''],
-      ['Hinweis', 'Testversand über den Oberland-Konfigurator. Bitte Angaben und Fotos prüfen.']
-    ];
-    return { subject, fields: fields.filter(([, value]) => value !== undefined && value !== null && value !== '') };
-  }
-
-  function submitInquiryByForm(fields, files) {
-    if (window.location.protocol === 'file:') return false;
-
-    let sink = document.getElementById('oberland-form-sink');
-    if (!sink) {
-      sink = document.createElement('iframe');
-      sink.id = 'oberland-form-sink';
-      sink.name = 'oberland-form-sink';
-      sink.hidden = true;
-      sink.setAttribute('aria-hidden', 'true');
-      sink.style.display = 'none';
-      document.body.appendChild(sink);
-    }
-
-    const form = document.createElement('form');
-    form.action = `https://formsubmit.co/${INQUIRY_EMAIL}`;
-    form.method = 'POST';
-    form.enctype = 'multipart/form-data';
-    form.target = sink.name;
-    form.acceptCharset = 'UTF-8';
-    form.style.display = 'none';
-
-    fields.forEach(([name, value]) => {
-      const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = name;
-      input.value = value;
-      form.appendChild(input);
-    });
-
-    files.forEach((file, index) => {
-      try {
-        const input = document.createElement('input');
-        input.type = 'file';
-        input.name = `Foto ${index + 1} – ${file.name}`;
-        const transfer = new DataTransfer();
-        transfer.items.add(file);
-        input.files = transfer.files;
-        form.appendChild(input);
-      } catch (_) {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = `Foto ${index + 1}`;
-        input.value = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB) – konnte im Browser nicht angehängt werden.`;
-        form.appendChild(input);
-      }
-    });
-
-    document.body.appendChild(form);
-    try {
-      form.submit();
-      window.setTimeout(() => form.remove(), 60000);
-      return true;
-    } catch (_) {
-      form.remove();
-      return false;
-    }
-  }
-
-  function showSuccessState({ reference, quote, contact, inquiryText, subject, stored, automatic }) {
+  function showSuccessState({ reference, quote, contact, inquiryText, subject, stored, channel }) {
     const summaryRows = [
       ['Thema', activeService.cardTitle],
       ['Preisrahmen', quote.lines.length ? formatRange(quote.min, quote.max) : 'Noch offen'],
@@ -1101,17 +1017,16 @@
 
     lastInquiryText = inquiryText;
     dom.successEmail.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(inquiryText)}`;
-    dom.successEmail.textContent = 'E-Mail-Programm als Backup öffnen';
+    dom.successEmail.textContent = 'E-Mail-Programm öffnen';
+    if (dom.successGmail) dom.successGmail.href = buildGmailComposeUrl(subject, inquiryText);
 
     if (dom.successStatus) {
-      dom.successStatus.textContent = automatic
-        ? 'Deine Anfrage ist zusammengefasst. Der automatische Versand an Thomas.Trumpp@gmail.com läuft.'
-        : 'Offline-Vorschau: Dein E-Mail-Programm wurde mit der fertigen Anfrage geöffnet. Bitte dort nur noch auf Senden tippen.';
+      dom.successStatus.textContent = channel === 'mailto'
+        ? 'Deine Anfrage ist fertig. Dein E-Mail-Programm wird geöffnet – falls nicht, nutze die Buttons unten. Dort nur noch auf Senden klicken.'
+        : 'Deine Anfrage ist fertig. Öffne Gmail oder dein E-Mail-Programm – die komplette Anfrage ist bereits eingetragen.';
     }
     if (dom.successHint) {
-      dom.successHint.textContent = automatic
-        ? 'Online-Version: Beim ersten Test bitte einmal die FormSubmit-Aktivierungsmail im Postfach bestätigen. Danach werden alle Anfragen automatisch per E-Mail zugestellt.'
-        : 'Offline-Vorschau: Die Zusammenfassung ist vollständig im E-Mail-Programm vorbereitet. Fotos bitte dort bei Bedarf manuell anhängen.';
+      dom.successHint.textContent = 'Die Anfrage ist vollständig vorbereitet. Bitte im E-Mail-Programm nur noch auf Senden klicken und Fotos bei Bedarf anhängen.';
     }
 
     dom.body.hidden = true;
@@ -1182,23 +1097,20 @@
       stored = false;
     }
 
-    const inquiryText = buildInquiryText(activeService, contact, quote);
-    const payload = buildInquiryFields(contact, quote, reference, inquiryText);
-    const automatic = submitInquiryByForm(payload.fields, collectInquiryFiles());
+    const inquiryText = buildInquiryText(activeService, contact, quote, reference);
+    const subject = `Projektanfrage ${activeService.cardTitle} · ${reference}`;
 
     showSuccessState({
       reference,
       quote,
       contact,
       inquiryText,
-      subject: payload.subject,
+      subject,
       stored,
-      automatic
+      channel: 'mailto'
     });
 
-    if (!automatic) {
-      window.location.href = dom.successEmail.href;
-    }
+    window.location.href = dom.successEmail.href;
   }
 
   function restartWizard() {

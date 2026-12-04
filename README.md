@@ -43,13 +43,13 @@ Der Build prüft beim Erzeugen, dass keine externen lokalen Dateiverweise übrig
 
 ## E-Mail-Versand im Testbetrieb
 
-Jede abgeschlossene Anfrage – unabhängig vom gewählten Konfigurator – wird als zusammengefasste E-Mail an **Thomas.Trumpp@gmail.com** übermittelt. Der Versand läuft auf GitHub Pages über den Formular-Dienst **FormSubmit**:
+Jede abgeschlossene Anfrage – unabhängig vom gewählten Konfigurator – wird als zusammengefasste E-Mail an **Thomas.Trumpp@gmail.com** vorbereitet. Es gibt keinen Formular-Dienst und keine Aktivierungsmail:
 
 - Die Anfrage wird zusätzlich lokal im Browser gespeichert.
-- Ausgefüllte Fotos werden in der Online-Version als Anhang mitgesendet.
-- Der Kunde erhält im Erfolgsdialog zusätzlich einen `mailto:`-Button als Backup sowie einen Kopieren-Button.
-- Beim allerersten Test muss die Aktivierungsmail von FormSubmit einmal im Postfach von Thomas.Trumpp@gmail.com bestätigt werden. Danach werden alle Anfragen automatisch zugestellt.
-- In der reinen Offline-Datei (`file://`) kann FormSubmit nicht senden. Dort öffnet der Abschluss automatisch das E-Mail-Programm mit der fertigen Anfrage; es muss nur noch „Senden“ gedrückt werden.
+- Beim Absenden öffnet sich das E-Mail-Programm mit Empfänger, Betreff und der vollständigen Zusammenfassung.
+- Im Erfolgsdialog stehen zusätzlich ein Gmail-Button und ein Kopieren-Button bereit.
+- Fotos werden nicht automatisch übertragen. Ihre Dateinamen stehen in der E-Mail; die Bilder müssen vor dem Senden manuell angehängt werden.
+- Der Ablauf funktioniert auch in der reinen Offline-Datei (`file://`); dort öffnet sich ebenfalls das E-Mail-Programm.
 
 ## Preise anpassen
 
@@ -75,7 +75,7 @@ Die Fragen und Optionen werden ebenfalls dort definiert. Bedingte Schritte verwe
 
 ## Wichtig für den Livebetrieb
 
-Der aktuelle Stand ist ein Frontend-Entwurf. Auf GitHub Pages werden Anfragen über FormSubmit per E-Mail an Thomas.Trumpp@gmail.com weitergeleitet; die Offline-Datei nutzt den E-Mail-Client. Für den Livebetrieb mit Salvatore wird das später auf einen eigenen Formular-Endpunkt bzw. ein CRM umgestellt.
+Der aktuelle Stand ist ein Frontend-Entwurf. Anfragen werden über `mailto:` bzw. den Gmail-Compose-Link direkt im Postfach des Besuchers vorbereitet und an Thomas.Trumpp@gmail.com adressiert. Für den Livebetrieb mit Salvatore wird das später auf einen eigenen Formular-Endpunkt bzw. ein CRM umgestellt.
 
 Für den Livegang fehlen noch:
 

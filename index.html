@@ -230,9 +230,9 @@
         </article>
         <article class="legal-card reveal" id="datenschutz">
           <h3>Datenschutz</h3>
-          <p>Deine Angaben werden im Browser gespeichert und beim Absenden gebündelt per E-Mail an <strong>Thomas.Trumpp@gmail.com</strong> übermittelt. Für den Testversand nutzen wir den Formular-Dienst FormSubmit. Fotos werden in der Online-Version als Anhang übertragen.</p>
+          <p>Deine Angaben werden im Browser gespeichert und beim Absenden als zusammengefasste E-Mail an <strong>Thomas.Trumpp@gmail.com</strong> vorbereitet. Es öffnet sich dein E-Mail-Programm; alternativ kannst du Gmail öffnen oder die Zusammenfassung kopieren. Fotos werden nicht automatisch übertragen und müssen vor dem Senden manuell angehängt werden.</p>
           <p>Es werden keine Tracking-Cookies und keine externen Schriftarten geladen. Für den späteren Livebetrieb wird die Datenschutzerklärung gemeinsam mit Oberland Elektroanlagen abgestimmt.</p>
-          <p class="legal-note">Testversand über FormSubmit · Empfänger: Thomas.Trumpp@gmail.com</p>
+          <p class="legal-note">Test-Empfänger: Thomas.Trumpp@gmail.com · Versand direkt über dein E-Mail-Programm</p>
         </article>
       </div>
     </div>
@@ -335,21 +335,22 @@
         <div class="success-icon"><span data-icon="check"></span></div>
         <p class="eyebrow"><span class="status-dot"></span> Anfrage zusammengestellt</p>
         <h2 tabindex="-1">Stark. Das war's.</h2>
-        <p>Deine Angaben sind gebündelt. Der Testversand geht direkt an Thomas.Trumpp@gmail.com.</p>
+        <p>Deine Angaben sind gebündelt. Wähle dein E-Mail-Programm oder Gmail – die Anfrage an Thomas.Trumpp@gmail.com ist bereits vollständig vorbereitet.</p>
         <p class="success-status" id="success-status" role="status"></p>
         <div class="success-summary" id="success-summary"></div>
         <div class="success-actions">
           <button class="button button--red" type="button" id="success-restart">Neue Konfiguration</button>
-          <a class="button button--ghost button--ghost-light" id="success-email" href="mailto:Thomas.Trumpp@gmail.com">E-Mail-Programm öffnen</a>
+          <a class="button button--red" id="success-email" href="mailto:Thomas.Trumpp@gmail.com">E-Mail-Programm öffnen</a>
+          <a class="button button--ghost button--ghost-light" id="success-gmail" href="https://mail.google.com/" target="_blank" rel="noopener">Gmail öffnen</a>
           <button class="button button--ghost button--ghost-light" type="button" id="success-copy">Zusammenfassung kopieren</button>
           <button class="button button--ghost button--ghost-light" type="button" data-close-configurator>Schließen</button>
         </div>
-        <p class="success-hint" id="success-hint">Beim ersten Test bitte einmal die Aktivierungsmail von FormSubmit im Postfach bestätigen. Danach werden alle Anfragen automatisch per E-Mail zugestellt.</p>
+        <p class="success-hint" id="success-hint">Die Anfrage ist vollständig vorbereitet. Bitte im E-Mail-Programm nur noch auf Senden klicken und Fotos bei Bedarf anhängen.</p>
       </div>
     </div>
   </section>
 
-  <script src="assets/js/config.js?v=3"></script>
-  <script src="assets/js/app.js?v=3"></script>
+  <script src="assets/js/config.js?v=4"></script>
+  <script src="assets/js/app.js?v=4"></script>
 </body>
 </html>
