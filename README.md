@@ -78,12 +78,22 @@ Jede abgeschlossene Anfrage – unabhängig vom gewählten Konfigurator – wird
 
 ## Preise anpassen
 
-Alle Schätzungen sind **unverbindliche Orientierungswerte inkl. 19 % MwSt.** und liegen zentral in `assets/js/config.js`:
+Alle Schätzungen sind **unverbindliche Brutto-Orientierungswerte** und liegen zentral in `assets/js/config.js`:
+
+- **Preisbasis:** 27 repräsentative Oberland-Angebote aus 2024–2026, ausschließlich anonymisiert ausgewertet. Kunden-, Adress- und Angebotsdaten werden nicht veröffentlicht.
+- **Reparatur:** kleine Serviceeinsätze ab ca. 190 €, größere Fehlersuche und mehrere Einsatzorte bis ca. 1.200 € brutto; Notfall- und Altbestandszuschläge sind separat kalkuliert.
+- **Installation:** 160–240 €/m² für solide Grundausstattung, 220–340 €/m² für Komfort und 300–480 €/m² für Smart-Home-Ausbau. Das entspricht den anonymisiert ausgewerteten Projektgrößen von rund 21.000–69.000 € netto.
+- **Service & Technik:** Preisbänder aus den tatsächlichen Arbeits-, Material- und Fahrzeugpositionen; insbesondere Meisterstunde 69,50 €, Obermonteur 66,50 €, Helfer 59,00 € und Fahrzeugpauschale 12–49 € netto.
+- **Photovoltaik:** aktuelle PV-Projekte 2025/2026 mit 1.050–1.420 €/kWp, Speicher 480–650 €/kWh, Gerüst 1.600–2.200 € und Netzanschluss 120–250 €. Kleine Dächer erhalten einen Fixkostenaufschlag. PV auf Wohngebäuden wird mit 0 % MwSt. gerechnet, Gewerbe zzgl. 19 %.
+- **Klima:** regionaler Marktvergleich 2026, da im vorliegenden Angebotsbestand keine Klimaanlagen enthalten sind.
+
+Die Preislogik bleibt in diesen Funktionen:
 
 - `repairPricing`
 - `installationPricing`
 - `pvPricing`
 - `klimaPricing`
+- `servicePricing`
 
 Die Fragen und Optionen werden ebenfalls dort definiert. Bedingte Schritte verwenden `when: (state) => ...`.
 

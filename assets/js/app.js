@@ -137,6 +137,7 @@
     dom.quoteLines = document.getElementById('quote-lines');
     dom.quoteTotal = document.getElementById('quote-total');
     dom.quoteNote = document.getElementById('quote-note');
+    dom.quoteTax = document.getElementById('quote-tax');
     dom.success = document.getElementById('config-success');
     dom.successSummary = document.getElementById('success-summary');
     dom.successRestart = document.getElementById('success-restart');
@@ -583,13 +584,14 @@
       </section>`).join('');
 
     const quote = calculateQuote();
+    const vatNote = (activeService && activeService.vatNote) || 'Unverbindlich · inkl. MwSt.; PV 0 % bei Wohngebäuden, Gewerbe 19 %';
     return `
       <p class="step-kicker">Fertig</p>
       <h2 class="step-title" tabindex="-1">${getCurrentStep().title}</h2>
       <p class="step-lead">${escapeHtml(getCurrentStep().lead || '')}</p>
       <div class="step-body">
         ${blocks || '<div class="review-empty">Noch keine Angaben vorhanden.</div>'}
-        <div class="review-price"><span>Unverbindliche Orientierung · inkl. 19 % MwSt.</span><strong>${quote.lines.length ? formatRange(quote.min, quote.max) : '—'}</strong></div>
+        <div class="review-price"><span>${escapeHtml(vatNote)} · ${escapeHtml(activeService && activeService.benchmark ? activeService.benchmark : 'Regionale Preisbasis')}</span><strong>${quote.lines.length ? formatRange(quote.min, quote.max) : '—'}</strong></div>
         <p class="review-disclaimer">${icon('info')}<span>Beim Abschluss werden deine Angaben zusammengefasst und als E-Mail an Thomas.Trumpp@gmail.com vorbereitet. Fotos bitte im E-Mail-Programm manuell anhängen.</span></p>
       </div>
       <div class="step-error" id="step-error" role="alert"></div>`;
@@ -622,6 +624,9 @@
     dom.quoteTotal.textContent = quote.lines.length ? formatRange(quote.min, quote.max) : 'Noch offen';
     dom.quoteTotal.classList.toggle('is-empty', !quote.lines.length);
     dom.quoteNote.textContent = quote.note;
+    if (dom.quoteTax) {
+      dom.quoteTax.textContent = (activeService && activeService.vatNote) || 'Unverbindlich · inkl. MwSt.; PV 0 % bei Wohngebäuden, Gewerbe 19 %';
+    }
   }
 
   function focusStageHeading() {
@@ -966,6 +971,8 @@
     lines.push(`Projekt: ${service.cardTitle}`);
     lines.push(`Referenz: ${reference}`);
     lines.push(`Preisrahmen: ${quote.lines.length ? formatRange(quote.min, quote.max) : 'noch offen'}`);
+    if (service.vatNote) lines.push(`Steuerhinweis: ${service.vatNote.replace(/^Unverbindlich · /, '')}`);
+    if (service.benchmark) lines.push(`Preisbasis: ${service.benchmark}`);
     lines.push('');
     const groups = new Map();
     service.steps.filter((step) => step.type !== 'contact' && (!step.when || step.when(answers))).forEach((step) => {
@@ -1015,6 +1022,8 @@
     const summaryRows = [
       ['Thema', activeService.cardTitle],
       ['Preisrahmen', quote.lines.length ? formatRange(quote.min, quote.max) : 'Noch offen'],
+      ['Steuerhinweis', (activeService.vatNote || 'Unverbindlich').replace(/^Unverbindlich · /, '')],
+      ['Preisbasis', activeService.benchmark || 'Regionale Preisbasis'],
       ['Kontakt', contact.name || '—'],
       ['Telefon', contact.phone || '—'],
       ['Referenz', reference],

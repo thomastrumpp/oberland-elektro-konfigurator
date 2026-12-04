@@ -836,7 +836,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           <p class="hero-panel__title">Was steht an?</p>
           <div class="hero-panel__list" id="hero-service-list"></div>
           <div class="hero-panel__footer">
-            <span>Preisorientierung inkl. MwSt.</span>
+            <span>Preisorientierung inkl. MwSt. · PV 0 %</span>
             <span class="hero-panel__bolt" data-icon="bolt"></span>
           </div>
         </aside>
@@ -863,7 +863,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
         <div class="service-grid" id="service-grid"></div>
         <div class="estimate-note reveal">
           <span class="estimate-note__icon" data-icon="info"></span>
-          <p><strong>Transparent von Anfang an:</strong> Alle Preise sind unverbindliche Orientierungswerte inkl. 19 % MwSt. und ersetzen kein individuelles Angebot nach Besichtigung.</p>
+          <p><strong>Transparent von Anfang an:</strong> Die Preisbänder basieren auf anonymisiert ausgewerteten Oberland-Projekten 2024–2026. Alle Angaben sind unverbindlich; für private PV-Anlagen auf Wohngebäuden gilt 0 % MwSt., Gewerbe zzgl. 19 %.</p>
         </div>
       </div>
     </section>
@@ -1014,7 +1014,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           <p class="quote-note" id="quote-note">Beantworte die ersten Fragen – die Schätzung erscheint automatisch.</p>
           <div class="quote-panel__foot">
             <span data-icon="shield"></span>
-            <span>Unverbindlich · inkl. 19 % MwSt.</span>
+            <span id="quote-tax">Unverbindlich · inkl. MwSt.; PV 0 % bei Wohngebäuden, Gewerbe 19 %</span>
           </div>
         </aside>
       </div>
@@ -1038,8 +1038,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   <script>
 /* ==========================================================================
    Oberland Elektroanlagen – Konfigurator-Daten & Preislogik
-   Alle Preise sind bewusst konservative, unverbindliche Orientierungswerte
-   inkl. 19 % MwSt. und werden erst nach einer Besichtigung verbindlich.
+   Preisbasis: anonymisiert ausgewertete Oberland-Angebote 2024–2026.
+   Die Werte bleiben unverbindliche Orientierung und werden erst nach einer
+   Besichtigung verbindlich. PV auf Wohngebäuden wird mit 0 % MwSt. gerechnet.
    ========================================================================== */
 
 (function () {
@@ -1052,6 +1053,26 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   };
 
   const round = (value, step = 10) => Math.round(value / step) * step;
+
+  // Eckwerte aus aktuellen Angeboten. Sie dienen als nachvollziehbare
+  // Kalibrierung der Preisbänder und werden nicht als Einzelpreise angezeigt.
+  const PRICE_BASIS = {
+    year: 2026,
+    offersAnalyzed: 27,
+    period: '2024–2026',
+    labor: {
+      master: 69.5,
+      foreman: 66.5,
+      skilled: 53,
+      helper: 59,
+      apprentice: 48
+    },
+    transport: {
+      local: 12,
+      zone2: 35,
+      zone3: 49
+    }
+  };
 
   const option = (value, label, description, icon, meta) => ({
     value,
@@ -1086,21 +1107,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     }
 
     if (state.urgency === 'notfall') {
-      addLine(lines, 'Notfall-Einsatz', 'Abend, Wochenende oder sofortige Anfahrt', 70, 150);
+      addLine(lines, 'Notfall-Einsatz', 'Abend, Wochenende oder sofortige Anfahrt', 120, 280);
     }
 
     if (state.condition === 'aelter') {
-      addLine(lines, 'Altbestand / Sicherheitsprüfung', 'Erschwerte Demontage und Prüfung', 55, 145);
+      addLine(lines, 'Altbestand / Sicherheitsprüfung', 'Erschwerte Demontage und Prüfung', 100, 240);
     }
 
     if (Array.isArray(state.rooms) && state.rooms.length > 2) {
-      addLine(lines, 'Mehrere Räume', `${state.rooms.length} Bereiche im Einsatz`, 25, 65);
+      const extraRooms = state.rooms.length - 2;
+      addLine(lines, 'Mehrere Einsatzorte', `${state.rooms.length} Bereiche · zusätzliche Wege und Prüfungen`, extraRooms * 100, extraRooms * 350);
     }
 
     return {
       lines,
       note: lines.length
-        ? 'Anfahrt im Einsatzgebiet inklusive. Material und tatsächlicher Zeitaufwand werden nach Besichtigung konkretisiert.'
+        ? 'Basis: 27 repräsentative Oberland-Angebote 2024–2026. Anfahrt im Einsatzgebiet inklusive; Material und tatsächlicher Zeitaufwand werden nach Besichtigung konkretisiert.'
         : 'Wähle zuerst die Art der Reparatur – danach erscheint deine erste Kostenspanne.'
     };
   };
@@ -1137,18 +1159,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
         lines,
         'Wohnungsverteiler',
         `${apartments} Wohneinheiten · Unterverteilung & Absicherung`,
-        apartments * 380,
-        apartments * 760
+        apartments * 650,
+        apartments * 1300
       );
     }
 
     const featurePrices = {
-      netzwerk: ['Netzwerk & Multimedia', 'LAN, WLAN-Verkabelung und zentrale Anschlüsse', 1400, 3200],
-      smart: ['Smart-Home-Ausbau', 'Szenen, Aktoren und App-Anbindung', 2200, 5500],
-      wallbox: ['Wallbox & Ladeinfrastruktur', '11-kW-Wallbox inkl. Anbindung', 1200, 1900],
-      pv: ['PV-Vorbereitung', 'Leerrohre, Zählerplatz und Anbindung', 450, 950],
-      alarm: ['Alarmanlage & Sicherheit', 'Zentrale, Melder und Erstinstallation', 900, 1900],
-      aussen: ['Außenbereich', 'Garten, Terrasse, Garage oder Carport', 650, 1500]
+      netzwerk: ['Netzwerk & Multimedia', 'LAN, WLAN-Verkabelung und zentrale Anschlüsse', 1600, 3600],
+      smart: ['Smart-Home-Ausbau', 'Szenen, Aktoren und App-Anbindung', 3200, 7500],
+      wallbox: ['Wallbox & Ladeinfrastruktur', '11-kW-Wallbox inkl. Anbindung', 1300, 2300],
+      pv: ['PV-Vorbereitung', 'Leerrohre, Zählerplatz und Anbindung', 600, 1200],
+      alarm: ['Alarmanlage & Sicherheit', 'Zentrale, Melder und Erstinstallation', 1200, 2600],
+      aussen: ['Außenbereich', 'Garten, Terrasse, Garage oder Carport', 800, 1800]
     };
 
     (state.features || []).forEach((feature) => {
@@ -1157,13 +1179,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     });
 
     if (state.meter === 'erneuern') {
-      addLine(lines, 'Zählerschrank erneuern', 'Neuer Verteiler inkl. Absicherung und Beschriftung', 950, 2200);
+      addLine(lines, 'Zählerschrank erneuern', 'Neuer Verteiler inkl. Absicherung und Beschriftung', 1650, 3200);
     }
 
     return {
       lines,
       note: lines.length
-        ? 'Richtwert für Standardausführung. Bodenaufbau, Bestand, Brandschutz und individuelle Wünsche werden im Angebot berücksichtigt.'
+        ? 'Preisbasis: 27 repräsentative Oberland-Angebote 2024–2026. Bestand, Brandschutz, Ausstattungsniveau und individuelle Wünsche werden im Angebot berücksichtigt.'
         : 'Wähle Projektart, Gebäudetyp und Fläche – dann erscheint die erste Preisspanne.'
     };
   };
@@ -1196,15 +1218,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
         stark: 1.14,
         unbekannt: 1.03
       }[state.shading] || 1;
-      const baseFactor = roofFactor * orientationFactor * shadingFactor;
+      // Kleinere Dächer haben einen höheren Anteil an Fixkosten pro kWp.
+      const sizeFactor = kwp < 6 ? 1.18 : kwp < 10 ? 1.08 : 1;
+      const baseFactor = roofFactor * orientationFactor * shadingFactor * sizeFactor;
 
       addLine(
         lines,
         `PV-Anlage · ca. ${kwp.toFixed(1).replace('.', ',')} kWp`,
         desiredKwp > 0 ? 'nach deiner Wunschleistung' : 'aus Dachfläche abgeleitet',
-        kwp * 1280 * baseFactor,
-        kwp * 1780 * baseFactor
+        kwp * 1050 * baseFactor,
+        kwp * 1420 * baseFactor
       );
+
+      addLine(lines, 'Netzanschluss & Anmeldung', 'Netzbetreiber-Anmeldung und Inbetriebnahme', 120, 250);
     }
 
     if (state.storage === 'ja' && kwp > 0) {
@@ -1213,8 +1239,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
         lines,
         'Batteriespeicher',
         `${battery.toLocaleString('de-DE')} kWh · inkl. Wechselrichter-Anbindung`,
-        battery * 550,
-        battery * 820
+        battery * 480,
+        battery * 650
       );
     }
 
@@ -1230,17 +1256,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     });
 
     if (state.scaffold === 'stellen') {
-      addLine(lines, 'Gerüst', 'Auf- und Abbau für die Dachmontage', 700, 1500);
+      addLine(lines, 'Gerüst', 'Auf- und Abbau für die Dachmontage', 1600, 2200);
     }
 
     if (state.meter === 'erneuern') {
-      addLine(lines, 'Zählerschrank erneuern', 'PV-ready inkl. Absicherung', 1100, 2400);
+      addLine(lines, 'Zählerschrank erneuern', 'PV-ready inkl. Absicherung', 1650, 3200);
     }
 
     return {
       lines,
       note: lines.length
-        ? 'Orientierung inkl. Standardmontage und Wechselrichter. Netzanschluss, Gerüst und Zählerschrank werden transparent separat ausgewiesen.'
+        ? 'Basis: 27 repräsentative Oberland-Angebote 2024–2026, davon aktuelle PV-Projekte. 0 % MwSt. bei Wohngebäuden, Gewerbe zzgl. 19 %. Speicher, Gerüst und Zählerschrank werden transparent separat ausgewiesen.'
         : 'Trage Dachfläche oder Wunschleistung ein – der Preisrahmen aktualisiert sich sofort.'
     };
   };
@@ -1259,17 +1285,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     const baseFactor = buildingFactor * areaFactor;
 
     if (state.system === 'einzel') {
-      addLine(lines, 'Split-Klimaanlage · 1 Raum', 'Innengerät, Außengerät und Grundinstallation', 2400 * baseFactor, 4200 * baseFactor);
+      addLine(lines, 'Split-Klimaanlage · 1 Raum', 'Innengerät, Außengerät und Grundinstallation', 2500 * baseFactor, 4300 * baseFactor);
     }
 
     if (isMulti && units >= 2) {
-      addLine(lines, 'Multisplit · Außengerät', 'Grundgerät und Verteilung für mehrere Räume', 3400 * baseFactor, 5200 * baseFactor);
+      addLine(lines, 'Multisplit · Außengerät', 'Grundgerät und Verteilung für mehrere Räume', 3500 * baseFactor, 5300 * baseFactor);
       addLine(
         lines,
         'Innengeräte',
         `${units} Räume · Montage, Leitungen und Inbetriebnahme`,
         units * 1200 * baseFactor,
-        units * 2100 * baseFactor
+        units * 2000 * baseFactor
       );
     }
 
@@ -1292,7 +1318,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     return {
       lines,
       note: lines.length
-        ? 'Geräteleistung und Leitungswege werden vor Ort geprüft. Die Schätzung enthält keine individuellen Wünsche zu Marke oder Design.'
+        ? 'Basis: regionaler Marktvergleich 2026 und aktuelle Montagekosten. Geräteleistung und Leitungswege werden vor Ort geprüft.'
         : 'Wähle Einzel- oder Multisplit – danach erscheint der passende Preisrahmen.'
     };
   };
@@ -1306,12 +1332,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     lead: 'Wähle das, was deinem Problem am nächsten kommt. Wenn du unsicher bist, nimm einfach „Fehlersuche“ – wir grenzen es vor Ort ein.',
     required: true,
     options: [
-      option('steckdose', 'Steckdose / Schalter', 'Keine Funktion, lose oder beschädigt', 'plug', '45–95 €'),
-      option('leuchte', 'Licht / Leuchte', 'Defekt, flackert oder montiert nicht', 'bulb', '55–110 €'),
-      option('fi', 'FI / Sicherung', 'Schalter fällt raus oder bleibt unten', 'shield', '120–240 €'),
-      option('verteiler', 'Sicherungskasten', 'Verteiler defekt, veraltet oder voll', 'tools', '180–420 €'),
-      option('fehlersuche', 'Unklarer Fehler', 'Strom weg, Geruch oder wiederholt Ausfälle', 'search', '89–320 €'),
-      option('sonstiges', 'Etwas anderes', 'Wir prüfen dein Anliegen individuell', 'spark', '89–199 €')
+      option('steckdose', 'Steckdose / Schalter', 'Keine Funktion, lose oder beschädigt', 'plug', '190–390 €'),
+      option('leuchte', 'Licht / Leuchte', 'Defekt, flackert oder montiert nicht', 'bulb', '220–450 €'),
+      option('fi', 'FI / Sicherung', 'Schalter fällt raus oder bleibt unten', 'shield', '260–540 €'),
+      option('verteiler', 'Sicherungskasten', 'Verteiler defekt, veraltet oder voll', 'tools', '450–950 €'),
+      option('fehlersuche', 'Unklarer Fehler', 'Strom weg, Geruch oder wiederholt Ausfälle', 'search', '320–780 €'),
+      option('sonstiges', 'Etwas anderes', 'Wir prüfen dein Anliegen individuell', 'spark', '190–450 €')
     ]
   };
 
@@ -1323,8 +1349,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   REPAIR_PROBLEM_STEP.options[1].priceDetail = 'Montage & Grundmaterial';
   REPAIR_PROBLEM_STEP.options[2].priceDetail = 'Prüfung & Austausch';
   REPAIR_PROBLEM_STEP.options[3].priceDetail = 'Kleinere Verteilerarbeiten';
-  REPAIR_PROBLEM_STEP.options[4].priceDetail = 'Diagnose & 1–2 Std. Fehlersuche';
-  REPAIR_PROBLEM_STEP.options[5].priceDetail = 'Ersteinschätzung & Anfahrt';
+  REPAIR_PROBLEM_STEP.options[4].priceDetail = 'Diagnose & 3–6 Std. Fehlersuche';
+  REPAIR_PROBLEM_STEP.options[5].priceDetail = 'Ersteinschätzung, Anfahrt & Material';
 
   const INSTALLATION_BUILDING_STEP = {
     id: 'building',
@@ -1352,9 +1378,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     lead: 'Wähle dein gewünschtes Niveau. Du kannst die Ausstattung im nächsten Schritt noch mit einzelnen Extras ergänzen.',
     required: true,
     options: [
-      Object.assign(option('basis', 'Sicher & solide', 'Normgerechte Grundinstallation mit zeitgemäßer Absicherung', 'shield'), { pricePerSqm: [75, 115], meta: '75–115 €/m²' }),
-      Object.assign(option('komfort', 'Komfort & Zukunft', 'Mehr Anschlüsse, Netzwerk und durchdachte Lichtplanung', 'sliders'), { pricePerSqm: [115, 170], meta: '115–170 €/m²' }),
-      Object.assign(option('smart', 'Smart & vernetzt', 'Smarte Steuerung, Szenen und vorbereitete Erweiterungen', 'bolt'), { pricePerSqm: [165, 240], meta: '165–240 €/m²' })
+      Object.assign(option('basis', 'Sicher & solide', 'Normgerechte Grundinstallation mit zeitgemäßer Absicherung', 'shield'), { pricePerSqm: [160, 240], meta: '160–240 €/m²' }),
+      Object.assign(option('komfort', 'Komfort & Zukunft', 'Mehr Anschlüsse, Netzwerk und durchdachte Lichtplanung', 'sliders'), { pricePerSqm: [220, 340], meta: '220–340 €/m²' }),
+      Object.assign(option('smart', 'Smart & vernetzt', 'Smarte Steuerung, Szenen und vorbereitete Erweiterungen', 'bolt'), { pricePerSqm: [300, 480], meta: '300–480 €/m²' })
     ]
   };
 
@@ -1367,14 +1393,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     lead: 'Wähle die passende Leistung aus Salvatores Portfolio. Danach fragt der Konfigurator nur das, was für dein Projekt wirklich wichtig ist.',
     required: true,
     options: [
-      option('netzwerk', 'EDV & Netzwerk', 'Cat6/Cat7-Verkabelung, WLAN, Netzwerkschrank oder Störung', 'network', '95–165 €/Anschluss'),
-      option('hausgeraete', 'Haushaltsgeräte', 'Verkauf, Montage, Reparatur oder Entsorgung', 'kitchen', 'ab 35 €'),
-      option('beleuchtung', 'Beleuchtung & LED', 'Neuplanung, Austausch, Smart Light oder Außenlicht', 'bulb', '55–280 €/Punkt'),
-      option('antenne', 'SAT & Antenne', 'SAT-Anlage, Kabelanschluss, TV-Einrichtung oder Störung', 'spark', 'ab 95 €'),
+      option('netzwerk', 'EDV & Netzwerk', 'Cat6/Cat7-Verkabelung, WLAN, Netzwerkschrank oder Störung', 'network', '110–210 €/Anschluss'),
+      option('hausgeraete', 'Haushaltsgeräte', 'Verkauf, Montage, Reparatur oder Entsorgung', 'kitchen', 'ab 40 €'),
+      option('beleuchtung', 'Beleuchtung & LED', 'Neuplanung, Austausch, Smart Light oder Außenlicht', 'bulb', '65–330 €/Punkt'),
+      option('antenne', 'SAT & Antenne', 'SAT-Anlage, Kabelanschluss, TV-Einrichtung oder Störung', 'spark', 'ab 80 €'),
       option('lueftung', 'Lüftungsanlage', 'Dezentrale oder zentrale Lüftung sowie Wartung', 'air', 'ab 150 €'),
       option('alarm', 'Alarmanlage', 'Neuinstallation, Erweiterung oder Wartung', 'shield', 'ab 120 €'),
       option('telefon', 'Telefonanlage', 'Neue Anlage, Erweiterung oder Störungsbehebung', 'phone', 'ab 120 €'),
-      option('pruefung', 'DGUV / VDE-Prüfung', 'Geräteprüfung, Anlagenprüfung oder beides', 'check', 'ab 90 €'),
+      option('pruefung', 'DGUV / VDE-Prüfung', 'Geräteprüfung, Anlagenprüfung oder beides', 'check', 'ab 120 €'),
       option('cad', 'CAD & Ausschreibung', 'Elektroplanung, Bestandsaufnahme oder Leistungsverzeichnis', 'compass', 'ab 350 €')
     ]
   };
@@ -1428,61 +1454,61 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     if (state.service === 'netzwerk') {
       const ports = Math.max(1, num(state.networkPorts));
       if (state.networkScope === 'neu') {
-        addLine(lines, 'Netzwerkverkabelung', `${ports} Anschlusspunkte · Cat6/Cat7 inkl. Grundmontage`, ports * 95, ports * 165);
+        addLine(lines, 'Netzwerkverkabelung', `${ports} Anschlusspunkte · Cat6/Cat7 inkl. Grundmontage`, ports * 125, ports * 210);
       } else if (state.networkScope === 'erweiterung') {
-        addLine(lines, 'Netzwerk erweitern', `${ports} zusätzliche Anschlusspunkte`, ports * 85, ports * 150);
+        addLine(lines, 'Netzwerk erweitern', `${ports} zusätzliche Anschlusspunkte`, ports * 110, ports * 190);
       } else if (state.networkScope === 'wlan') {
-        addLine(lines, 'WLAN & Netzwerkoptimierung', 'Messung, Access Points und saubere Einrichtung', 180, 450);
+        addLine(lines, 'WLAN & Netzwerkoptimierung', 'Messung, Access Points und saubere Einrichtung', 220, 520);
       } else if (state.networkScope === 'stoerung') {
-        addLine(lines, 'Netzwerkstörung', 'Messung, Fehlersuche und Instandsetzung', 95, 260);
+        addLine(lines, 'Netzwerkstörung', 'Messung, Fehlersuche und Instandsetzung', 120, 300);
       } else if (state.networkScope === 'schrank') {
-        addLine(lines, 'Netzwerkschrank', 'Montage, Patchfeld, Dokumentation und Beschriftung', 650, 1800);
+        addLine(lines, 'Netzwerkschrank', 'Montage, Patchfeld, Dokumentation und Beschriftung', 750, 2000);
       }
     }
 
     if (state.service === 'hausgeraete') {
       const devices = Math.max(1, num(state.hausgeraeteCount));
       if (state.hausgeraeteScope === 'verkauf') {
-        addLine(lines, 'Verkauf & Montage', `${devices} Geräte · Montage und Anschluss, Gerätepreis separat`, devices * 120, devices * 260);
+        addLine(lines, 'Verkauf & Montage', `${devices} Geräte · Montage und Anschluss, Gerätepreis separat`, devices * 120, devices * 280);
       } else if (state.hausgeraeteScope === 'montage') {
-        addLine(lines, 'Gerätemontage', `${devices} vorhandene Geräte · Anschluss und Inbetriebnahme`, devices * 90, devices * 180);
+        addLine(lines, 'Gerätemontage', `${devices} vorhandene Geräte · Anschluss und Inbetriebnahme`, devices * 100, devices * 220);
       } else if (state.hausgeraeteScope === 'reparatur') {
-        addLine(lines, 'Gerätereparatur', `${devices} Geräte · Prüfung, Reparatur und Funktionstest`, devices * 110, devices * 280);
+        addLine(lines, 'Gerätereparatur', `${devices} Geräte · Prüfung, Reparatur und Funktionstest`, devices * 140, devices * 320);
       } else if (state.hausgeraeteScope === 'entsorgung') {
-        addLine(lines, 'Altgeräte-Entsorgung', `${devices} Geräte · Abtransport und fachgerechte Entsorgung`, devices * 35, devices * 75);
+        addLine(lines, 'Altgeräte-Entsorgung', `${devices} Geräte · Abtransport und fachgerechte Entsorgung`, devices * 40, devices * 90);
       }
     }
 
     if (state.service === 'beleuchtung') {
       const points = Math.max(1, num(state.beleuchtungCount));
       if (state.beleuchtungScope === 'neu') {
-        addLine(lines, 'Neue Beleuchtung', `${points} Lichtpunkte · Montage, Anschluss und Einstellung`, points * 95, points * 180);
+        addLine(lines, 'Neue Beleuchtung', `${points} Lichtpunkte · Montage, Anschluss und Einstellung`, points * 105, points * 210);
       } else if (state.beleuchtungScope === 'austausch') {
-        addLine(lines, 'Leuchten austauschen', `${points} Lichtpunkte · Demontage und Neuanschluss`, points * 55, points * 110);
+        addLine(lines, 'Leuchten austauschen', `${points} Lichtpunkte · Demontage und Neuanschluss`, points * 65, points * 135);
       } else if (state.beleuchtungScope === 'smart') {
-        addLine(lines, 'Smart Lighting', `${points} Lichtpunkte · smarte Steuerung, Szenen und Einrichtung`, points * 145, points * 280);
+        addLine(lines, 'Smart Lighting', `${points} Lichtpunkte · smarte Steuerung, Szenen und Einrichtung`, points * 170, points * 330);
       } else if (state.beleuchtungScope === 'aussen') {
-        addLine(lines, 'Außenbeleuchtung', `${points} Lichtpunkte · wetterfeste Montage und Anschluss`, points * 110, points * 220);
+        addLine(lines, 'Außenbeleuchtung', `${points} Lichtpunkte · wetterfeste Montage und Anschluss`, points * 120, points * 260);
       }
     }
 
     if (state.service === 'antenne') {
       const connections = Math.max(1, num(state.antenneCount));
       if (state.antenneScope === 'sat') {
-        addLine(lines, 'SAT-Anlage', `${connections} TV-Anschlüsse · Montage, Ausrichtung und Einrichtung`, 380 + (connections - 1) * 70, 780 + (connections - 1) * 140);
+        addLine(lines, 'SAT-Anlage', `${connections} TV-Anschlüsse · Montage, Ausrichtung und Einrichtung`, 420 + (connections - 1) * 70, 860 + (connections - 1) * 140);
       } else if (state.antenneScope === 'kabel') {
-        addLine(lines, 'Kabel- & Antennenanschluss', 'Prüfung, Verteiler und Einrichtung der Geräte', 180, 420);
+        addLine(lines, 'Kabel- & Antennenanschluss', 'Prüfung, Verteiler und Einrichtung der Geräte', 220, 480);
       } else if (state.antenneScope === 'tv') {
         addLine(lines, 'TV einrichten', `${connections} Geräte · Anschluss, Senderliste und Einweisung`, connections * 80, connections * 160);
       } else if (state.antenneScope === 'stoerung') {
-        addLine(lines, 'Antennenstörung', 'Signalprüfung, Fehlersuche und Instandsetzung', 95, 260);
+        addLine(lines, 'Antennenstörung', 'Signalprüfung, Fehlersuche und Instandsetzung', 120, 300);
       }
     }
 
     if (state.service === 'lueftung') {
       const units = Math.max(1, num(state.lueftungCount));
       if (state.lueftungScope === 'dezentral') {
-        addLine(lines, 'Dezentrale Lüftung', `${units} Geräte · Montage, Anschluss und Inbetriebnahme`, units * 650, units * 1200);
+        addLine(lines, 'Dezentrale Lüftung', `${units} Geräte · Montage, Anschluss und Inbetriebnahme`, units * 700, units * 1300);
       } else if (state.lueftungScope === 'zentral') {
         addLine(lines, 'Zentrale Lüftungsanlage', 'Planung, Montage und Inbetriebnahme', 4500, 9000);
       } else if (state.lueftungScope === 'wartung') {
@@ -1515,11 +1541,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     if (state.service === 'pruefung') {
       const devices = Math.max(1, num(state.pruefungCount));
       if (state.pruefungScope === 'dguv') {
-        addLine(lines, 'DGUV-V3-Geräteprüfung', `${devices} Geräte · Prüfung und Dokumentation`, Math.max(90, devices * 12), Math.max(160, devices * 28));
+        addLine(lines, 'DGUV-V3-Geräteprüfung', `${devices} Geräte · Prüfung und Dokumentation`, Math.max(120, devices * 12), Math.max(190, devices * 28));
       } else if (state.pruefungScope === 'vde') {
-        addLine(lines, 'VDE-Anlagenprüfung', 'Sicht-, Mess- und Funktionsprüfung inkl. Protokoll', 180, 450);
+        addLine(lines, 'VDE-Anlagenprüfung', 'Sicht-, Mess- und Funktionsprüfung inkl. Protokoll', 220, 520);
       } else if (state.pruefungScope === 'beides') {
-        addLine(lines, 'DGUV & VDE', `${devices} Geräte plus Anlagenprüfung inkl. Dokumentation`, Math.max(250, devices * 12 + 180), Math.max(450, devices * 28 + 450));
+        addLine(lines, 'DGUV & VDE', `${devices} Geräte plus Anlagenprüfung inkl. Dokumentation`, Math.max(300, devices * 12 + 220), Math.max(520, devices * 28 + 520));
       }
     }
 
@@ -1537,7 +1563,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     return {
       lines,
       note: lines.length
-        ? 'Unverbindliche Orientierung inkl. 19 % MwSt. Material, Geräte und tatsächlicher Aufwand werden nach Besichtigung konkretisiert.'
+        ? 'Basis: 27 repräsentative Oberland-Angebote 2024–2026. Unverbindliche Orientierung inkl. 19 % MwSt.; Anfahrt im Einsatzgebiet, Material und tatsächlicher Aufwand werden nach Besichtigung konkretisiert.'
         : 'Wähle zuerst die Leistung und den gewünschten Umfang – danach erscheint die passende Preisspanne.'
     };
   };
@@ -1555,8 +1581,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       imageAlt: 'Elektriker bei der Arbeit am Verteiler',
       description: 'Steckdose ohne Saft, Sicherung raus oder ein Fehler, den niemand findet? Wir grenzen das Problem ein und bringen es sauber in Ordnung.',
       tags: ['Steckdosen', 'Sicherungen', 'Fehlersuche'],
-      priceFrom: 'ab 45 €',
+      priceFrom: 'ab 190 €',
       priceLabel: 'Typische Reparatur',
+      vatNote: 'Unverbindlich · inkl. 19 % MwSt.',
+      benchmark: '27 Oberland-Angebote 2024–2026',
       cta: 'Reparatur starten',
       steps: [
         REPAIR_PROBLEM_STEP,
@@ -1586,7 +1614,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           lead: 'Damit wir den Einsatz richtig einplanen können.',
           required: true,
           options: [
-            option('notfall', 'Sofort / Notfall', 'Stromausfall, Brandgeruch oder akute Gefahr', 'alert', '+ 70–150 €'),
+            option('notfall', 'Sofort / Notfall', 'Stromausfall, Brandgeruch oder akute Gefahr', 'alert', '+ 120–280 €'),
             option('zeitnah', 'Innerhalb 48 Stunden', 'Wichtig, aber kein akuter Notfall', 'clock'),
             option('planbar', 'Planbar', 'In den nächsten Tagen oder Wochen', 'calendar')
           ]
@@ -1600,7 +1628,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           lead: 'Bei älteren Anlagen brauchen wir oft mehr Zeit für Prüfung und sichere Demontage.',
           options: [
             option('neu', 'Unter 20 Jahre', 'Standardsicherung vorhanden', 'check'),
-            option('aelter', 'Älter als 20 Jahre', 'Altbau oder gewachsene Anlage', 'history', '+ 55–145 €'),
+            option('aelter', 'Älter als 20 Jahre', 'Altbau oder gewachsene Anlage', 'history', '+ 100–240 €'),
             option('unklar', 'Weiß ich nicht', 'Wir prüfen den Bestand vor Ort', 'search')
           ]
         },
@@ -1649,8 +1677,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       imageAlt: 'Moderne Schalter und Steckdosen für die Elektroinstallation',
       description: 'Vom einzelnen Raum bis zum Mehrfamilienhaus: Elektroplanung, Leitungen, Verteiler und smarte Ausstattung – sauber geplant und dokumentiert.',
       tags: ['Neubau', 'Sanierung', 'Smart Home'],
-      priceFrom: '75–240 €/m²',
+      priceFrom: '160–480 €/m²',
       priceLabel: 'Je nach Ausbau',
+      vatNote: 'Unverbindlich · inkl. 19 % MwSt.',
+      benchmark: '27 Oberland-Angebote 2024–2026',
       cta: 'Installation planen',
       steps: [
         {
@@ -1725,7 +1755,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           lead: 'Ein neuer Verteiler ist nicht immer nötig – bei älteren Anlagen aber oft die sicherste Lösung.',
           options: [
             option('vorhanden', 'Vorhanden & ausreichend', 'Platz und Technik passen', 'check'),
-            option('erneuern', 'Muss erneuert werden', 'Veraltet oder zu klein', 'tools', '+ 950–2.200 €'),
+            option('erneuern', 'Muss erneuert werden', 'Veraltet oder zu klein', 'tools', '+ 1.650–3.200 €'),
             option('unklar', 'Weiß ich nicht', 'Wir prüfen den Bestand vor Ort', 'search')
           ]
         },
@@ -1785,8 +1815,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       visual: 'pv',
       description: 'Dachfläche, Speicher und Eigenverbrauch clever kombinieren. Wir schätzen Größe und Preisrahmen – ohne Verkaufsdruck.',
       tags: ['Dachanlage', 'Speicher', 'Wallbox'],
-      priceFrom: '1.280–1.780 €/kWp',
-      priceLabel: 'Typische PV-Anlage',
+      priceFrom: '1.050–1.420 €/kWp',
+      priceLabel: 'Zzgl. Speicher & Gerüst',
+      vatNote: 'Unverbindlich · 0 % MwSt. bei Wohngebäuden; Gewerbe zzgl. 19 %',
+      benchmark: 'PV-Projekte 2025/2026',
       cta: 'PV-Anlage konfigurieren',
       steps: [
         {
@@ -1931,7 +1963,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           lead: 'Für eine sichere Dachmontage ist ein Gerüst oft notwendig.',
           options: [
             option('vorhanden', 'Gerüst ist vorhanden', 'Kann mitgenutzt werden', 'check'),
-            option('stellen', 'Bitte mitplanen', 'Gerüst inkl. Auf- und Abbau', 'tools', '+ 700–1.500 €'),
+            option('stellen', 'Bitte mitplanen', 'Gerüst inkl. Auf- und Abbau', 'tools', '+ 1.600–2.200 €'),
             option('unklar', 'Weiß ich nicht', 'Wir prüfen es vor Ort', 'search')
           ]
         },
@@ -1944,7 +1976,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           lead: 'Moderne PV-Anlagen brauchen ausreichend Platz und eine saubere Netzanbindung.',
           options: [
             option('vorhanden', 'Ja, ausreichend', 'Platz und Technik passen', 'check'),
-            option('erneuern', 'Nein, erneuern', 'Veraltet oder zu klein', 'tools', '+ 1.100–2.400 €'),
+            option('erneuern', 'Nein, erneuern', 'Veraltet oder zu klein', 'tools', '+ 1.650–3.200 €'),
             option('unklar', 'Weiß ich nicht', 'Wir prüfen es anhand der Fotos', 'search')
           ]
         },
@@ -2004,8 +2036,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       visual: 'climate',
       description: 'Einzelraum oder Multisplit: leise, effizient und sauber integriert. Wir planen Innengeräte, Leitungswege und Außengerät passend zum Gebäude.',
       tags: ['Single Split', 'Multisplit', 'Heizen & Kühlen'],
-      priceFrom: 'ab 2.400 €',
+      priceFrom: 'ab 2.500 €',
       priceLabel: 'Komplett montiert',
+      vatNote: 'Unverbindlich · inkl. 19 % MwSt.',
+      benchmark: 'Regionaler Marktvergleich 2026',
       cta: 'Klima konfigurieren',
       steps: [
         {
@@ -2178,8 +2212,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       imageAlt: 'Elektrotechniker von Oberland Elektroanlagen bei der Prüfung einer Anlage',
       description: 'EDV-Verkabelung, Haushaltsgeräte, Beleuchtung, SAT, Lüftung, Alarm, Telefon, Prüfungen und CAD-Planung: Salvatores komplettes Leistungsportfolio – jetzt direkt konfigurierbar.',
       tags: ['Netzwerk', 'Hausgeräte', 'Licht', 'Prüfung'],
-      priceFrom: 'ab 35 €',
+      priceFrom: 'ab 40 €',
       priceLabel: 'Weitere Leistungen',
+      vatNote: 'Unverbindlich · inkl. 19 % MwSt.',
+      benchmark: '27 Oberland-Angebote 2024–2026',
       cta: 'Leistung konfigurieren',
       steps: [
         SERVICE_CHOICE_STEP,
@@ -2193,11 +2229,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           when: (state) => state.service === 'netzwerk',
           required: true,
           options: [
-            option('neu', 'Neue Verkabelung', 'Cat6/Cat7 für Neubau, Sanierung oder Büro', 'network', '95–165 €/Anschluss'),
-            option('erweiterung', 'Netzwerk erweitern', 'Zusätzliche Dosen, Access Points oder Patchfeld', 'plug', '85–150 €/Anschluss'),
-            option('wlan', 'WLAN optimieren', 'Ausleuchtung, Access Points und Einrichtung', 'bolt', '180–450 €'),
-            option('stoerung', 'Störung beheben', 'Kein Internet, Ausfälle oder langsame Verbindung', 'search', '95–260 €'),
-            option('schrank', 'Netzwerkschrank', 'Montage, Patchfeld und saubere Dokumentation', 'box', '650–1.800 €')
+            option('neu', 'Neue Verkabelung', 'Cat6/Cat7 für Neubau, Sanierung oder Büro', 'network', '125–210 €/Anschluss'),
+            option('erweiterung', 'Netzwerk erweitern', 'Zusätzliche Dosen, Access Points oder Patchfeld', 'plug', '110–190 €/Anschluss'),
+            option('wlan', 'WLAN optimieren', 'Ausleuchtung, Access Points und Einrichtung', 'bolt', '220–520 €'),
+            option('stoerung', 'Störung beheben', 'Kein Internet, Ausfälle oder langsame Verbindung', 'search', '120–300 €'),
+            option('schrank', 'Netzwerkschrank', 'Montage, Patchfeld und saubere Dokumentation', 'box', '750–2.000 €')
           ]
         },
         {
@@ -2226,10 +2262,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           when: (state) => state.service === 'hausgeraete',
           required: true,
           options: [
-            option('verkauf', 'Verkauf & Montage', 'Beratung, Gerät und fachgerechter Anschluss', 'kitchen', '120–260 €/Gerät'),
-            option('montage', 'Vorhandenes Gerät montieren', 'Anschluss und Inbetriebnahme', 'tools', '90–180 €/Gerät'),
-            option('reparatur', 'Gerät reparieren', 'Prüfung, Reparatur und Funktionstest', 'wrench', '110–280 €/Gerät'),
-            option('entsorgung', 'Altgerät entsorgen', 'Abtransport und fachgerechte Entsorgung', 'trash', '35–75 €/Gerät')
+            option('verkauf', 'Verkauf & Montage', 'Beratung, Gerät und fachgerechter Anschluss', 'kitchen', '120–280 €/Gerät'),
+            option('montage', 'Vorhandenes Gerät montieren', 'Anschluss und Inbetriebnahme', 'tools', '100–220 €/Gerät'),
+            option('reparatur', 'Gerät reparieren', 'Prüfung, Reparatur und Funktionstest', 'wrench', '140–320 €/Gerät'),
+            option('entsorgung', 'Altgerät entsorgen', 'Abtransport und fachgerechte Entsorgung', 'trash', '40–90 €/Gerät')
           ]
         },
         {
@@ -2258,10 +2294,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           when: (state) => state.service === 'beleuchtung',
           required: true,
           options: [
-            option('neu', 'Neue Lichtplanung', 'Montage und Anschluss neuer Leuchten', 'bulb', '95–180 €/Punkt'),
-            option('austausch', 'Leuchten austauschen', 'Alte Leuchten demontieren, neue anschließen', 'refresh', '55–110 €/Punkt'),
-            option('smart', 'Smart Lighting', 'Steuerung, Szenen und App-Einrichtung', 'sliders', '145–280 €/Punkt'),
-            option('aussen', 'Außenbeleuchtung', 'Garten, Terrasse, Fassade oder Carport', 'sun', '110–220 €/Punkt')
+            option('neu', 'Neue Lichtplanung', 'Montage und Anschluss neuer Leuchten', 'bulb', '105–210 €/Punkt'),
+            option('austausch', 'Leuchten austauschen', 'Alte Leuchten demontieren, neue anschließen', 'refresh', '65–135 €/Punkt'),
+            option('smart', 'Smart Lighting', 'Steuerung, Szenen und App-Einrichtung', 'sliders', '170–330 €/Punkt'),
+            option('aussen', 'Außenbeleuchtung', 'Garten, Terrasse, Fassade oder Carport', 'sun', '120–260 €/Punkt')
           ]
         },
         {
@@ -2290,10 +2326,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           when: (state) => state.service === 'antenne',
           required: true,
           options: [
-            option('sat', 'SAT-Anlage installieren', 'Schüssel, Ausrichtung, Verteiler und Einrichtung', 'spark', '380–780 €'),
-            option('kabel', 'Kabel- / Antennenanschluss', 'Prüfung, Verteiler und Anschluss', 'plug', '180–420 €'),
+            option('sat', 'SAT-Anlage installieren', 'Schüssel, Ausrichtung, Verteiler und Einrichtung', 'spark', '420–860 €'),
+            option('kabel', 'Kabel- / Antennenanschluss', 'Prüfung, Verteiler und Anschluss', 'plug', '220–480 €'),
             option('tv', 'TV einrichten', 'Anschluss, Senderliste und Einweisung', 'bulb', '80–160 €/TV'),
-            option('stoerung', 'Störung beheben', 'Kein Signal, Bildstörung oder Ausfall', 'search', '95–260 €')
+            option('stoerung', 'Störung beheben', 'Kein Signal, Bildstörung oder Ausfall', 'search', '120–300 €')
           ]
         },
         {
@@ -2322,7 +2358,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           when: (state) => state.service === 'lueftung',
           required: true,
           options: [
-            option('dezentral', 'Dezentrale Lüftung', 'Einzelgeräte für energieoptimierte Häuser', 'air', '650–1.200 €/Gerät'),
+            option('dezentral', 'Dezentrale Lüftung', 'Einzelgeräte für energieoptimierte Häuser', 'air', '700–1.300 €/Gerät'),
             option('zentral', 'Zentrale Lüftung', 'Planung, Montage und Inbetriebnahme', 'building', '4.500–9.000 €'),
             option('wartung', 'Wartung / Service', 'Filter, Prüfung und Einstellung', 'tools', '150–350 €/Anlage')
           ]
@@ -2353,8 +2389,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           when: (state) => state.service === 'alarm',
           required: true,
           options: [
-            option('neu', 'Neue Alarmanlage', 'Zentrale, Melder und Grundmontage', 'shield', 'ab 900 €'),
-            option('erweiterung', 'Anlage erweitern', 'Zusätzliche Melder oder Bereiche', 'plus', 'ab 350 €'),
+            option('neu', 'Neue Alarmanlage', 'Zentrale, Melder und Grundmontage', 'shield', 'ab 990 €'),
+            option('erweiterung', 'Anlage erweitern', 'Zusätzliche Melder oder Bereiche', 'plus', 'ab 440 €'),
             option('wartung', 'Wartung / Service', 'Prüfung, Batterien und Funktionstest', 'tools', '120–260 €')
           ]
         },
@@ -2384,8 +2420,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           when: (state) => state.service === 'telefon',
           required: true,
           options: [
-            option('neu', 'Neue Telefonanlage', 'Einrichtung und Inbetriebnahme', 'phone', 'ab 650 €'),
-            option('erweiterung', 'Anlage erweitern', 'Zusätzliche Nebenstellen und Geräte', 'plus', 'ab 280 €'),
+            option('neu', 'Neue Telefonanlage', 'Einrichtung und Inbetriebnahme', 'phone', 'ab 720 €'),
+            option('erweiterung', 'Anlage erweitern', 'Zusätzliche Nebenstellen und Geräte', 'plus', 'ab 350 €'),
             option('wartung', 'Service / Störung', 'Prüfung, Konfiguration und Fehlersuche', 'tools', '120–280 €')
           ]
         },
@@ -2415,9 +2451,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
           when: (state) => state.service === 'pruefung',
           required: true,
           options: [
-            option('dguv', 'DGUV V3 Geräteprüfung', 'Elektrische Geräte prüfen und dokumentieren', 'check', 'ab 90 €'),
-            option('vde', 'VDE-Anlagenprüfung', 'Elektroanlage messen und prüfen', 'shield', '180–450 €'),
-            option('beides', 'Geräte & Anlage', 'Komplettpaket inklusive Protokoll', 'tools', 'ab 250 €')
+            option('dguv', 'DGUV V3 Geräteprüfung', 'Elektrische Geräte prüfen und dokumentieren', 'check', 'ab 120 €'),
+            option('vde', 'VDE-Anlagenprüfung', 'Elektroanlage messen und prüfen', 'shield', '220–520 €'),
+            option('beides', 'Geräte & Anlage', 'Komplettpaket inklusive Protokoll', 'tools', 'ab 300 €')
           ]
         },
         {
@@ -2502,6 +2538,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       address: 'Eichmühlstraße 4, 83646 Bad Tölz'
     },
     services,
+    priceBasis: PRICE_BASIS,
     helpers: { num, round }
   };
 })();
@@ -2647,6 +2684,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     dom.quoteLines = document.getElementById('quote-lines');
     dom.quoteTotal = document.getElementById('quote-total');
     dom.quoteNote = document.getElementById('quote-note');
+    dom.quoteTax = document.getElementById('quote-tax');
     dom.success = document.getElementById('config-success');
     dom.successSummary = document.getElementById('success-summary');
     dom.successRestart = document.getElementById('success-restart');
@@ -3093,13 +3131,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
       </section>`).join('');
 
     const quote = calculateQuote();
+    const vatNote = (activeService && activeService.vatNote) || 'Unverbindlich · inkl. MwSt.; PV 0 % bei Wohngebäuden, Gewerbe 19 %';
     return `
       <p class="step-kicker">Fertig</p>
       <h2 class="step-title" tabindex="-1">${getCurrentStep().title}</h2>
       <p class="step-lead">${escapeHtml(getCurrentStep().lead || '')}</p>
       <div class="step-body">
         ${blocks || '<div class="review-empty">Noch keine Angaben vorhanden.</div>'}
-        <div class="review-price"><span>Unverbindliche Orientierung · inkl. 19 % MwSt.</span><strong>${quote.lines.length ? formatRange(quote.min, quote.max) : '—'}</strong></div>
+        <div class="review-price"><span>${escapeHtml(vatNote)} · ${escapeHtml(activeService && activeService.benchmark ? activeService.benchmark : 'Regionale Preisbasis')}</span><strong>${quote.lines.length ? formatRange(quote.min, quote.max) : '—'}</strong></div>
         <p class="review-disclaimer">${icon('info')}<span>Beim Abschluss werden deine Angaben zusammengefasst und als E-Mail an Thomas.Trumpp@gmail.com vorbereitet. Fotos bitte im E-Mail-Programm manuell anhängen.</span></p>
       </div>
       <div class="step-error" id="step-error" role="alert"></div>`;
@@ -3132,6 +3171,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     dom.quoteTotal.textContent = quote.lines.length ? formatRange(quote.min, quote.max) : 'Noch offen';
     dom.quoteTotal.classList.toggle('is-empty', !quote.lines.length);
     dom.quoteNote.textContent = quote.note;
+    if (dom.quoteTax) {
+      dom.quoteTax.textContent = (activeService && activeService.vatNote) || 'Unverbindlich · inkl. MwSt.; PV 0 % bei Wohngebäuden, Gewerbe 19 %';
+    }
   }
 
   function focusStageHeading() {
@@ -3476,6 +3518,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     lines.push(`Projekt: ${service.cardTitle}`);
     lines.push(`Referenz: ${reference}`);
     lines.push(`Preisrahmen: ${quote.lines.length ? formatRange(quote.min, quote.max) : 'noch offen'}`);
+    if (service.vatNote) lines.push(`Steuerhinweis: ${service.vatNote.replace(/^Unverbindlich · /, '')}`);
+    if (service.benchmark) lines.push(`Preisbasis: ${service.benchmark}`);
     lines.push('');
     const groups = new Map();
     service.steps.filter((step) => step.type !== 'contact' && (!step.when || step.when(answers))).forEach((step) => {
@@ -3525,6 +3569,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
     const summaryRows = [
       ['Thema', activeService.cardTitle],
       ['Preisrahmen', quote.lines.length ? formatRange(quote.min, quote.max) : 'Noch offen'],
+      ['Steuerhinweis', (activeService.vatNote || 'Unverbindlich').replace(/^Unverbindlich · /, '')],
+      ['Preisbasis', activeService.benchmark || 'Regionale Preisbasis'],
       ['Kontakt', contact.name || '—'],
       ['Telefon', contact.phone || '—'],
       ['Referenz', reference],
