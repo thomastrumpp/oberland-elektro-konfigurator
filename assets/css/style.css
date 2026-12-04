@@ -190,7 +190,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__media {
   position: absolute; inset: 0; z-index: -3;
   background-image: url('../img/hero-van-web.jpg');
-  background-size: cover; background-position: 57% 44%; transform: scale(1.02);
+  background-size: cover; background-position: 24% 36%; transform: translateY(-34px) scale(1.06);
   filter: saturate(1.06) contrast(1.04) brightness(1.07);
 }
 .hero::before {
@@ -229,7 +229,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero__stats strong { font-family: var(--display); font-size: 31px; font-weight: 800; line-height: 1; text-transform: uppercase; }
 .hero__stats span { color: rgba(255,255,255,.46); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .hero-panel {
-  position: relative; align-self: center; padding: 26px; color: #fff;
+  position: relative; align-self: center; justify-self: end; top: 54px;
+  width: 350px; max-width: 350px; padding: 23px; color: #fff;
   background: rgba(9,9,11,.62); border: 1px solid rgba(255,255,255,.15);
   box-shadow: 0 34px 90px -25px rgba(0,0,0,.8); backdrop-filter: blur(20px);
 }
@@ -633,7 +634,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero { min-height: auto; }
   .hero__inner { grid-template-columns: 1fr; padding-block: 82px 74px; gap: 46px; }
   .hero__content { max-width: 760px; }
-  .hero-panel { width: min(480px, 100%); }
+  .hero-panel { top: 0; width: min(480px, 100%); max-width: min(480px, 100%); }
+  .hero__media { background-position: 57% 44%; transform: scale(1.02); }
   .section { padding: 82px 0; }
   .section-head { display: block; }
   .section-head__copy { max-width: 520px; margin-top: 22px; }
