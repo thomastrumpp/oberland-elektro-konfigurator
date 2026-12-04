@@ -11,6 +11,14 @@ python3 -m http.server 8000
 
 Danach `http://127.0.0.1:8000/` öffnen.
 
+## GitHub-Pages-Vorschau
+
+Die öffentliche Entwurfsvorschau wird direkt aus dem Branch `main` veröffentlicht:
+
+https://thomastrumpp.github.io/oberland-elektro-konfigurator/
+
+Die Seite ist mit `noindex, nofollow` markiert und soll nicht in Suchmaschinen erscheinen. Änderungen an `index.html`, `assets/` und Co. werden nach einem Push nach `main` automatisch neu veröffentlicht.
+
 ## Versandfertige Einzeldatei
 
 `oberland-elektro-konfigurator.html` ist eine vollständig eigenständige Vorschau: CSS, JavaScript, Schriften und alle verwendeten Bilder sind direkt in der HTML eingebettet. Die Datei kann ohne Webserver per Doppelklick geöffnet, per E-Mail oder Messenger verschickt und auf einem beliebigen Rechner offline angesehen werden.
