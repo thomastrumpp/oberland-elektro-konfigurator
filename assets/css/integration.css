@@ -124,13 +124,13 @@
   min-height: min(790px, calc(100svh - 130px));
 }
 .integration-page .hero__media {
-  background-position: center 47%;
-  filter: saturate(.94) contrast(1.04);
+  background-position: 57% 44%;
+  filter: saturate(1.06) contrast(1.04) brightness(1.07);
 }
 .integration-page .hero::before {
   background:
-    linear-gradient(90deg, rgba(5,5,7,.98) 0%, rgba(5,5,7,.91) 33%, rgba(5,5,7,.52) 65%, rgba(5,5,7,.13) 100%),
-    linear-gradient(0deg, rgba(5,5,7,.72) 0%, transparent 48%, rgba(5,5,7,.12) 100%);
+    linear-gradient(90deg, rgba(5,5,7,.98) 0%, rgba(5,5,7,.88) 30%, rgba(5,5,7,.38) 60%, rgba(5,5,7,.06) 100%),
+    linear-gradient(0deg, rgba(5,5,7,.62) 0%, transparent 54%, rgba(5,5,7,.05) 100%);
 }
 .integration-badge {
   display: inline-flex;
