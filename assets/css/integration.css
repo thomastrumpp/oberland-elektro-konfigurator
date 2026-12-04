@@ -124,9 +124,9 @@
   min-height: min(790px, calc(100svh - 130px));
 }
 .integration-page .hero__media {
-  background-position: 24% 36%;
+  background-position: 10% 36%;
   transform: translateY(-34px) scale(1.06);
-  filter: saturate(1.06) contrast(1.04) brightness(1.07);
+  filter: saturate(1.08) contrast(1.02) brightness(1.18);
 }
 .integration-page .hero::before {
   background:
@@ -641,6 +641,7 @@
 
 @media (max-width: 1180px) {
   .integration-page .official-nav a { padding-inline: 9px; font-size: 12px; }
+  .integration-page .hero__media { background-position: 30% 36%; }
   .official-footer__grid { gap: 38px; }
 }
 
